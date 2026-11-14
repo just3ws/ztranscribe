@@ -1,0 +1,21 @@
+# lib/llama-models.sha256 — Trusted SHA256 hashes for llama.cpp model files.
+#
+# Format: <sha256>  <filename>
+# Matches shasum -a 256 output — one entry per model file, filename only (no path).
+#
+# Add a new entry when downloading a new model:
+#   shasum -a 256 "$ZDOTS_AI_MODELS_DIR/<file>.gguf" | awk '{print $1 "  " $2}' >> lib/llama-models.sha256
+#
+# This file is tracked in git. Any mismatch causes a hard failure — the model
+# is not used until it is verified or the manifest is updated.
+#
+# `zdots-ctl check` is context-aware: it hash-verifies every model present on
+# disk (a mismatch always hard-fails), but only WARNS for an absent model when
+# the active profile/context needs it. Entries this host does not use — e.g. the
+# speculative-decoding draft on home, where spec-decoding is off — are reported
+# informationally, not as warnings.
+
+54fffa050078e984116639c83dfb64b5aa6d4cd474e018b076777c632bbccccd  Qwen_Qwen3-8B-Q4_K_M.gguf
+9acfc1e001311f34b4252001b626f2e466d592a42065f66571bff3790d4e1b14  Qwen_Qwen3-0.6B-Q4_K_M.gguf
+06e7a7e594a26985523c18383aba4aad39fe6e14f08ffc6ab5b554e1ccdc3cff  nomic-embed-text-v2-moe.Q8_0.gguf
+2fde00ce69dd4899c70d020845e2638353015bba0fdf161b3eb965f2bca4464e  Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf

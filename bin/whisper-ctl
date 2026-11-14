@@ -1,0 +1,111 @@
+#!/usr/bin/env bash
+# bin/whisper-ctl — Manage local whisper.cpp transcription.
+#
+# RATIONALE:
+# High-performance local transcription with whisper.cpp. Handles model
+# management and provides a clean interface for audio-to-text workflows.
+
+set -euo pipefail
+
+ZTRANSCRIBE_ROOT="${ZTRANSCRIBE_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
+export ZTRANSCRIBE_ROOT
+META_LIB="$ZTRANSCRIBE_ROOT/lib/metadata.bash"
+# Source the model store
+# shellcheck source=lib/model-store.bash
+source "${ZTRANSCRIBE_ROOT}/lib/model-store.bash"
+source "${ZTRANSCRIBE_ROOT}/lib/cli-help.bash"
+
+# Resolve configuration via metadata service
+if [[ -f "$META_LIB" ]]; then
+  eval "$(bash "$META_LIB" env whisper)"
+fi
+
+PROFILE="${ZDOTS_WHISPER_PROFILE:-standard}"
+WHISPER_THREADS="${ZDOTS_WHISPER_THREADS:-8}"
+MODELS_DIR="${ZDOTS_WHISPER_MODELS_DIR:-${XDG_DATA_HOME:-$HOME/.local/share}/whisper-cpp/models}"
+MODEL_FILE="${ZDOTS_WHISPER_MODEL_FILE:-}"
+
+usage() {
+  cat <<EOF
+Usage: whisper-ctl <command> [args]
+
+Commands:
+  install         Install whisper.cpp via Homebrew
+  model-download  Download the active model from HuggingFace
+  model-list      List downloaded models
+  transcribe      Transcribe an audio file
+  config          Dump the current resolved configuration
+EOF
+}
+
+_binary() {
+  local prefix="${HOMEBREW_PREFIX:-/opt/homebrew}"
+  if [[ -x "$prefix/bin/whisper-cli" ]]; then
+    echo "$prefix/bin/whisper-cli"
+  fi
+}
+
+cmd_install() {
+  if [[ -n "$(_binary)" ]]; then
+    echo "whisper-ctl: whisper.cpp already installed."
+  else
+    echo "whisper-ctl: installing whisper.cpp..." >&2
+    brew install whisper.cpp
+  fi
+  mkdir -p "$MODELS_DIR"
+}
+
+cmd_download() {
+  local repo="${ZDOTS_WHISPER_HF_REPO:-}"
+  local file="${ZDOTS_WHISPER_MODEL_FILE:-}"
+  local prefix="${ZDOTS_WHISPER_URL_PREFIX:-}"
+  
+  if [[ -z "$repo" || -z "$file" ]]; then
+    echo "whisper-ctl: error: no model configured for profile '$PROFILE'" >&2
+    exit 1
+  fi
+
+  zdots_model_download "$repo" "$file" "$MODELS_DIR" "$prefix"
+}
+
+cmd_transcribe() {
+  local audio="${1:-}"
+  if [[ -z "$audio" ]]; then
+    echo "Usage: whisper-ctl transcribe <audio_file>" >&2
+    exit 1
+  fi
+
+  local bin; bin=$(_binary)
+  if [[ -z "$bin" ]]; then
+    echo "whisper-ctl: error: whisper-cli not found. Run 'whisper-ctl install'." >&2
+    exit 1
+  fi
+
+  local model_path="$MODELS_DIR/$MODEL_FILE"
+  if [[ ! -f "$model_path" ]]; then
+    echo "whisper-ctl: error: model file not found: $MODEL_FILE" >&2
+    echo "             run 'whisper-ctl model-download'" >&2
+    exit 1
+  fi
+
+  if [[ ! "$WHISPER_THREADS" =~ ^[1-9][0-9]*$ ]]; then
+    echo "whisper-ctl: error: ZDOTS_WHISPER_THREADS must be a positive integer." >&2
+    exit 2
+  fi
+
+  # --max-context 0: don't condition on prior-text tokens. The default (-1) lets
+  # large-v3-turbo feed its own output back in and spiral into a repetition loop;
+  # see recipes/yt-transcribe for the same guard on the other decode sites.
+  "$bin" --model "$model_path" --file "$audio" --max-context 0 \
+    --threads "$WHISPER_THREADS" --output-txt
+}
+
+case "${1:-}" in
+  install)        shift; zdots_cli_wants_help_strict "$@" && { usage; exit 0; }; cmd_install ;;
+  model-download) shift; zdots_cli_wants_help_strict "$@" && { usage; exit 0; }; cmd_download ;;
+  model-list)     shift; zdots_cli_wants_help_strict "$@" && { usage; exit 0; }; ls -lh "$MODELS_DIR" ;;
+  transcribe)     shift; zdots_cli_wants_help_strict "$@" && { usage; exit 0; }; cmd_transcribe "$@" ;;
+  config)         shift; zdots_cli_wants_help_strict "$@" && { usage; exit 0; }; bash "$META_LIB" dump whisper ;;
+  -h|--help)      usage; exit 0 ;;
+  *)              usage >&2; exit 1 ;;
+esac
