@@ -1,0 +1,36 @@
+---
+name: ztranscribe-core-instructions
+scope: ztranscribe repository
+audience: all coding agents
+canonical: true
+---
+
+# AGENTS.md — Core Context for AI Agents
+
+`ztranscribe` is the standalone Apple Silicon audio/video transcription and speaker diarization engine consumed by `zdots` (`~/.config/zsh`) and `media-pipeline`.
+
+## Non-Negotiable Rules
+
+- **No AI Attribution, Anywhere:** Never add `Co-Authored-By:` trailers naming an AI tool or model, "Generated with …" lines, 🤖 badges, or session links in commits, PRs, code, or docs. Enforced via `.githooks/commit-msg` (`git config core.hooksPath .githooks`).
+- **Signed Commits:** All commits must be signed with the operator's 1Password SSH key. Never bypass signing (`--no-gpg-sign` is forbidden).
+- **Astronomicon Epoch:** Keep `VERSION` aligned with the platform Astronomicon epoch (`0843026.M3`).
+
+## Verification
+
+```bash
+zsh -n bin/ztranscribe bin/whisper-ctl recipes/yt-transcribe recipes/transcribe lib/ztranscribe.zsh
+bash -n lib/whisper-common.sh
+python3 -m py_compile bin/diarize
+mandoc -Tlint -Wwarning man/man1/*.1
+bats tests/ztranscribe.bats
+```
+
+## Backlog
+
+Tasks are tracked via `Backlog.md` (`backlog` CLI) in `backlog/config.yml` (task prefix `ZT`). Never create a literal `Backlog.md` file.
+
+<!-- groma:start -->
+## Groma
+
+This project uses Groma. Before you scan, inspect, or curate architecture, or change files for a Backlog task, run `groma agent-instructions` and read the guide it names for that job. When it reports a first scan, ask the user whether they want you to curate the architecture. Do not edit Groma-owned architecture files directly.
+<!-- groma:end -->
