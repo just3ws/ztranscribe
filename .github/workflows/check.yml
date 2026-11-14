@@ -1,0 +1,49 @@
+name: Check
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+jobs:
+  sanity:
+    runs-on: macos-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Check shell syntax & ShellCheck
+        shell: bash
+        run: |
+          set -euo pipefail
+          for file in bin/whisper-ctl recipes/yt-transcribe recipes/transcribe lib/*.bash; do
+            bash -n "$file"
+          done
+          shellcheck -x bin/whisper-ctl recipes/yt-transcribe recipes/transcribe
+
+      - name: Lint manpages
+        shell: bash
+        run: |
+          set -euo pipefail
+          for mp in man/man1/*.1 man/man8/*.8; do
+            mandoc -Tlint -Wwarning "$mp"
+          done
+
+      - name: Run Bats contract tests
+        shell: bash
+        run: |
+          if ! command -v bats >/dev/null 2>&1; then
+            brew install bats-core
+          fi
+          if ! command -v yq >/dev/null 2>&1; then
+            brew install yq
+          fi
+          bats tests/ztranscribe.bats
