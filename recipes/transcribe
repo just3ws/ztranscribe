@@ -29,19 +29,23 @@ Usage: recipes/transcribe <audio_file> [--summary-only]
 Transcribes and summarizes audio files using local SOTA models.
 
 Options:
-  --summary-only   Output only the AI summary, not the raw transcript.
-  -h, --help       Show this help
+  --summary-only     Output only the AI summary, not the raw transcript.
+  --ai-backend <b>   AI backend: local (11500, default), apfel (11434), gateway (11510).
+  -h, --help         Show this help
 EOF
 }
 
 AUDIO_FILE=""
 SUMMARY_ONLY=false
+AI_BACKEND="${ZTRANSCRIBE_AI_BACKEND:-local}"
 
-for arg in "$@"; do
-  case "$arg" in
-    --summary-only) SUMMARY_ONLY=true ;;
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --summary-only) SUMMARY_ONLY=true; shift ;;
+    --ai-backend)   AI_BACKEND="$2"; shift 2 ;;
     -h|--help)      usage; exit 0 ;;
-    *) AUDIO_FILE="$arg" ;;
+    --*)            printf 'recipe/transcribe: unknown option: %s\n' "$1" >&2; usage >&2; exit 1 ;;
+    *)              AUDIO_FILE="$1"; shift ;;
   esac
 done
 
@@ -49,9 +53,18 @@ if [[ -z "$AUDIO_FILE" ]]; then
   usage; exit 1
 fi
 
+AI_QUERY_ARGS=()
+HEALTH_URL="${ZDOTS_AI_ENDPOINT:-http://127.0.0.1:11500}/health"
+case "$AI_BACKEND" in
+  local)   ;;
+  apfel)   AI_QUERY_ARGS=(--apfel); HEALTH_URL="http://127.0.0.1:11434/health" ;;
+  gateway) AI_QUERY_ARGS=(--gateway); HEALTH_URL="http://127.0.0.1:${ZDOTS_OMP_GATEWAY_PORT:-11510}/health" ;;
+  *)       printf 'recipe/transcribe: unknown --ai-backend: %s (expected local, apfel, or gateway)\n' "$AI_BACKEND" >&2; exit 1 ;;
+esac
+
 # Pre-flight
-if ! curl -sf -m 2 "${ZDOTS_AI_ENDPOINT:-http://127.0.0.1:11500}/health" >/dev/null 2>&1; then
-  printf 'recipe/transcribe: llama.cpp is not running (required for summary).\n' >&2
+if ! curl -sf -m 2 "$HEALTH_URL" >/dev/null 2>&1; then
+  printf 'recipe/transcribe: AI backend (%s) is not responding at %s.\n' "$AI_BACKEND" "$HEALTH_URL" >&2
   exit 1
 fi
 
@@ -68,7 +81,7 @@ fi
 # 2. Summarize
 printf '── Summarizing transcript ...\n' >&2
 CONTEXT=$(zdots-ctx hydrate transcription --json 2>/dev/null || echo "")
-SUMMARY=$(cat "$RAW_TXT" | "$AI_QUERY" --system "$CONTEXT" "Clean up this transcript and provide a concise executive summary with action items.")
+SUMMARY=$(cat "$RAW_TXT" | "$AI_QUERY" "${AI_QUERY_ARGS[@]+"${AI_QUERY_ARGS[@]}"}" --system "$CONTEXT" "Clean up this transcript and provide a concise executive summary with action items.")
 
 # 3. Output
 if $SUMMARY_ONLY; then

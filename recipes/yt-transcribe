@@ -62,7 +62,8 @@ captures full metadata, and transcribes using whisper.cpp.
 Options:
   --keep-media       Keep the original .wav audio file (deleted by default).
   --diarize          Identify speakers (requires HUGGINGFACE_TOKEN).
-  --summarize        Generate an AI summary/cleanup (requires llama-server).
+  --summarize        Generate an AI summary/cleanup (requires AI backend; default: local).
+  --ai-backend <b>   AI backend for --summarize: local (11500), apfel (11434), gateway (11510).
   --json-full        Emit token-level confidence (--output-json-full).
   --out-dir <dir>    Override retention dir (default ~/Downloads/transcripts).
   --prompt <text>    Bias whisper toward known vocabulary.
@@ -96,6 +97,7 @@ SUMMARIZE_FLAG=false
 JSON_FULL=false
 WHISPER_PROMPT=""
 WHISPER_PROFILE="max-accuracy"
+AI_BACKEND="${ZTRANSCRIBE_AI_BACKEND:-local}"
 PREP_ONLY=false           # Z-169: download+convert to 16k wav, keep it, stop before whisper
 FROM_WAV=""               # Z-169: transcribe a window of an existing 16k wav (skip download)
 OFFSET_SEC=""             # Z-169: window start (seconds) for --from-wav
@@ -108,6 +110,7 @@ while [[ $# -gt 0 ]]; do
     --keep-media)  KEEP_MEDIA=true; shift ;;
     --diarize)     DIARIZE_FLAG=true; shift ;;
     --summarize)   SUMMARIZE_FLAG=true; shift ;;
+    --ai-backend)  AI_BACKEND="$2"; shift 2 ;;
     --json-full)   JSON_FULL=true; shift ;;            # token-level confidence (doubt loop)
     --out-dir)     OUT_BASE="$2"; shift 2 ;;           # override retention dir (default ~/Downloads)
     --prompt)      WHISPER_PROMPT="$2"; shift 2 ;;     # bias whisper toward known vocabulary
@@ -311,8 +314,18 @@ if $SUMMARIZE_FLAG; then
   
   if [[ -f "$RAW_TXT" ]]; then
     _SUM_START_NS=$(zdots_svc_now_ns)
+    AI_QUERY_ARGS=()
+    case "$AI_BACKEND" in
+      local)   ;;
+      apfel)   AI_QUERY_ARGS=(--apfel) ;;
+      gateway) AI_QUERY_ARGS=(--gateway) ;;
+      *)
+        printf 'yt-transcribe: error: unknown --ai-backend: %s (expected local, apfel, or gateway)\n' "$AI_BACKEND" >&2
+        exit 1
+        ;;
+    esac
     CONTEXT=$(zdots-ctx hydrate transcription --json 2>/dev/null || echo "")
-    if cat "$RAW_TXT" | "$AI_QUERY" --system "$CONTEXT" "Clean up this transcript and provide a concise executive summary with action items." > "$SUMMARY_MD"; then
+    if cat "$RAW_TXT" | "$AI_QUERY" "${AI_QUERY_ARGS[@]+"${AI_QUERY_ARGS[@]}"}" --system "$CONTEXT" "Clean up this transcript and provide a concise executive summary with action items." > "$SUMMARY_MD"; then
       printf '── Summary saved to: %s\n' "$SUMMARY_MD" >&2
     else
       printf 'yt-transcribe: warning: summarization failed.\n' >&2
