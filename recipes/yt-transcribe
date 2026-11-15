@@ -4,7 +4,8 @@
 # RATIONALE:
 # Automates the extraction of maximum context from YouTube videos and local media:
 # high-quality audio, rich metadata, and absolute-max-accuracy transcription with
-# optional speaker identification. Zero network ports or daemons required.
+# optional speaker identification. No ztranscribe daemon is required; optional
+# summaries use the configured AI backend through the ai-query adapter.
 #
 # DEPENDENCIES:
 # - yt-dlp, ffmpeg-full, whisper.cpp (Apple Silicon Metal)
@@ -37,7 +38,7 @@ unset _SCRIPT_PATH _SCRIPT_DIR
 ZDOTDIR="${ZDOTDIR:-$HOME/.config/zsh}"
 WHISPER_CTL="${ZTRANSCRIBE_ROOT}/bin/whisper-ctl"
 DIARIZE="${ZTRANSCRIBE_ROOT}/bin/diarize"
-AI_QUERY="${ZDOTDIR}/bin/ai-query"
+AI_QUERY="${ZTRANSCRIBE_AI_QUERY:-${ZDOTDIR}/bin/ai-query}"
 OUT_BASE="${HOME}/Downloads/transcripts"
 
 # Z-237: opt-in cookie args for bot-gated sources (YouTube). Empty unless
@@ -64,6 +65,7 @@ Options:
   --diarize          Identify speakers (requires HUGGINGFACE_TOKEN).
   --summarize        Generate an AI summary/cleanup (requires AI backend; default: local).
   --ai-backend <b>   AI backend for --summarize: local (11500), apfel (11434), gateway (11510).
+  --public-content   Confirm content is already public; required with gateway summaries.
   --json-full        Emit token-level confidence (--output-json-full).
   --out-dir <dir>    Override retention dir (default ~/Downloads/transcripts).
   --prompt <text>    Bias whisper toward known vocabulary.
@@ -98,6 +100,7 @@ JSON_FULL=false
 WHISPER_PROMPT=""
 WHISPER_PROFILE="max-accuracy"
 AI_BACKEND="${ZTRANSCRIBE_AI_BACKEND:-local}"
+PUBLIC_CONTENT=false
 PREP_ONLY=false           # Z-169: download+convert to 16k wav, keep it, stop before whisper
 FROM_WAV=""               # Z-169: transcribe a window of an existing 16k wav (skip download)
 OFFSET_SEC=""             # Z-169: window start (seconds) for --from-wav
@@ -110,7 +113,13 @@ while [[ $# -gt 0 ]]; do
     --keep-media)  KEEP_MEDIA=true; shift ;;
     --diarize)     DIARIZE_FLAG=true; shift ;;
     --summarize)   SUMMARIZE_FLAG=true; shift ;;
-    --ai-backend)  AI_BACKEND="$2"; shift 2 ;;
+    --public-content) PUBLIC_CONTENT=true; shift ;;
+    --ai-backend)
+      if [[ $# -lt 2 || -z "$2" ]]; then
+        printf 'yt-transcribe: error: --ai-backend requires local, apfel, or gateway.\n' >&2
+        exit 1
+      fi
+      AI_BACKEND="$2"; shift 2 ;;
     --json-full)   JSON_FULL=true; shift ;;            # token-level confidence (doubt loop)
     --out-dir)     OUT_BASE="$2"; shift 2 ;;           # override retention dir (default ~/Downloads)
     --prompt)      WHISPER_PROMPT="$2"; shift 2 ;;     # bias whisper toward known vocabulary
@@ -125,6 +134,27 @@ while [[ $# -gt 0 ]]; do
     *)             URL="$1"; shift ;;
   esac
 done
+
+if $SUMMARIZE_FLAG; then
+  AI_QUERY_ARGS=()
+  case "$AI_BACKEND" in
+    local)   ;;
+    apfel)   AI_QUERY_ARGS=(--apfel) ;;
+    gateway) AI_QUERY_ARGS=(--gateway) ;;
+    *)
+      printf 'yt-transcribe: error: unknown --ai-backend: %s (expected local, apfel, or gateway)\n' "$AI_BACKEND" >&2
+      exit 1
+      ;;
+  esac
+  if [[ "$AI_BACKEND" == "gateway" && "$PUBLIC_CONTENT" != true ]]; then
+    printf 'yt-transcribe: error: gateway summaries require --public-content confirmation.\n' >&2
+    exit 1
+  fi
+  if [[ ! -x "$AI_QUERY" ]]; then
+    printf 'yt-transcribe: error: summary requires an executable ai-query adapter; set ZTRANSCRIBE_AI_QUERY or install zdots.\n' >&2
+    exit 1
+  fi
+fi
 
 # resolve_model: sets MODEL_PATH + WHISPER_BIN for the active profile. Shared by
 # the full pipeline and the Z-169 --from-wav window path.
@@ -314,16 +344,6 @@ if $SUMMARIZE_FLAG; then
   
   if [[ -f "$RAW_TXT" ]]; then
     _SUM_START_NS=$(zdots_svc_now_ns)
-    AI_QUERY_ARGS=()
-    case "$AI_BACKEND" in
-      local)   ;;
-      apfel)   AI_QUERY_ARGS=(--apfel) ;;
-      gateway) AI_QUERY_ARGS=(--gateway) ;;
-      *)
-        printf 'yt-transcribe: error: unknown --ai-backend: %s (expected local, apfel, or gateway)\n' "$AI_BACKEND" >&2
-        exit 1
-        ;;
-    esac
     CONTEXT=$(zdots-ctx hydrate transcription --json 2>/dev/null || echo "")
     if cat "$RAW_TXT" | "$AI_QUERY" "${AI_QUERY_ARGS[@]+"${AI_QUERY_ARGS[@]}"}" --system "$CONTEXT" "Clean up this transcript and provide a concise executive summary with action items." > "$SUMMARY_MD"; then
       printf '── Summary saved to: %s\n' "$SUMMARY_MD" >&2

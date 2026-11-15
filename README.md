@@ -2,7 +2,7 @@
 
 High-performance macOS Apple Silicon audio/video transcription and speaker diarization CLI powered by `whisper.cpp`, `ffmpeg-full`, `yt-dlp`, and `pyannote.audio`.
 
-`ztranscribe` operates as a pure CLI pipeline with **zero network ports, zero daemons, and zero web server requirements** — designed for standalone execution as well as seamless plugin integration with `zdots` and `media-pipeline`.
+Core transcription runs as a CLI without a ztranscribe daemon or web server. Optional summaries require a configured AI backend and the supported `ai-query` adapter. The engine can be used directly or integrated with `zdots` and `media-pipeline`.
 
 ## Architecture & Binaries
 
@@ -26,4 +26,14 @@ whisper-ctl model-download
 # Transcribe a local file or URL
 ztranscribe /path/to/recording.mp4 --keep-media
 ztranscribe "https://www.youtube.com/watch?v=..." --profile max-accuracy
+
+# Optional summaries use zdots ai-query (override with ZTRANSCRIBE_AI_QUERY)
+ztranscribe "https://www.youtube.com/watch?v=..." --summarize --ai-backend apfel
+ztranscribe "https://www.youtube.com/watch?v=..." --summarize --ai-backend gateway --public-content
 ```
+
+The standalone transcription engine does not require zdots. Summary generation
+uses zdots' supported `ai-query` adapter by default; set `ZTRANSCRIBE_AI_QUERY`
+to another compatible adapter. Gateway summaries fail closed unless
+`--public-content` confirms the input is already public. Keep private or
+unreleased material on the local or on-device backend.

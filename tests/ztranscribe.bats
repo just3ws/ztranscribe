@@ -35,3 +35,39 @@ setup() {
   [ "$status" -eq 0 ]
   [[ "$output" == *"Diarize audio"* ]]
 }
+
+@test "transcribe recipe reports a missing AI backend argument" {
+  run "$ZTRANSCRIBE_ROOT/recipes/transcribe" --ai-backend
+  [ "$status" -eq 1 ]
+  [[ "$output" == *"--ai-backend requires local, apfel, or gateway"* ]]
+}
+
+@test "YouTube recipe reports a missing AI backend argument" {
+  run "$ZTRANSCRIBE_ROOT/recipes/yt-transcribe" --ai-backend
+  [ "$status" -eq 1 ]
+  [[ "$output" == *"--ai-backend requires local, apfel, or gateway"* ]]
+}
+
+@test "summary recipe requires public-content confirmation for gateway" {
+  run "$ZTRANSCRIBE_ROOT/recipes/transcribe" --ai-backend gateway recording.wav
+  [ "$status" -eq 1 ]
+  [[ "$output" == *"gateway summaries require --public-content confirmation"* ]]
+}
+
+@test "YouTube summaries require public-content confirmation for gateway" {
+  run "$ZTRANSCRIBE_ROOT/recipes/yt-transcribe" --summarize --ai-backend gateway https://example.invalid/video
+  [ "$status" -eq 1 ]
+  [[ "$output" == *"gateway summaries require --public-content confirmation"* ]]
+}
+
+@test "YouTube summaries reject an unknown backend before downloading" {
+  run "$ZTRANSCRIBE_ROOT/recipes/yt-transcribe" --summarize --ai-backend unknown https://example.invalid/video
+  [ "$status" -eq 1 ]
+  [[ "$output" == *"unknown --ai-backend: unknown"* ]]
+}
+
+@test "summary recipe reports a missing ai-query adapter before transcription" {
+  run env ZTRANSCRIBE_AI_QUERY=/missing/ai-query "$ZTRANSCRIBE_ROOT/recipes/transcribe" recording.wav
+  [ "$status" -eq 1 ]
+  [[ "$output" == *"summary requires an executable ai-query adapter"* ]]
+}

@@ -18,11 +18,12 @@ canonical: true
 ## Verification
 
 ```bash
-zsh -n bin/ztranscribe bin/whisper-ctl recipes/yt-transcribe recipes/transcribe lib/ztranscribe.zsh
-bash -n lib/whisper-common.sh
+bash -n bin/whisper-ctl recipes/yt-transcribe recipes/transcribe lib/*.bash
+shellcheck -x bin/whisper-ctl recipes/yt-transcribe recipes/transcribe
+mandoc -Tlint -Wwarning man/man1/*.1 man/man8/*.8
 python3 -m py_compile bin/diarize
-mandoc -Tlint -Wwarning man/man1/*.1
 bats tests/ztranscribe.bats
+bin/ztranscribe --help
 ```
 
 ## Backlog

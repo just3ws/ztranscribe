@@ -39,7 +39,16 @@ Keep the original downloaded
 Identify speakers (requires
 .Ev HUGGINGFACE_TOKEN ) .
 .It Fl -summarize
-Generate an AI summary and cleanup (requires the local llama-server).
+Generate an AI summary and cleanup using the configured AI backend.
+.It Fl -ai-backend Ar backend
+Select
+.Ar local
+(default),
+.Ar apfel ,
+or
+.Ar gateway .
+.It Fl -public-content
+Confirm the input is already public; required for gateway summaries.
 .It Fl -json-full
 Emit token-level confidence
 .Pq Fl -output-json-full
@@ -84,6 +93,16 @@ Repository root; locates
 .Xr diarize 1 ,
 and
 .Xr ai-query 1 .
+.It Ev ZTRANSCRIBE_AI_QUERY
+Executable path for the summary adapter.
+Defaults to
+.Pa $ZDOTDIR/bin/ai-query .
+.It Ev ZTRANSCRIBE_AI_BACKEND
+Summary backend used when
+.Fl -ai-backend
+is omitted.
+The default is
+.Ar local .
 .It Ev HUGGINGFACE_TOKEN
 Required for
 .Fl -diarize .
