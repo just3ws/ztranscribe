@@ -16,12 +16,12 @@
   "14": "to-prd/SKILL.md",
   "15": "Writing Skills",
   "16": "yt-transcribe script",
-  "17": "Dependency categories",
-  "18": "2. Standard Workflows by Application",
+  "17": "improve-codebase-architecture/SKILL.md",
+  "18": "System Cartography & Schema Topology",
   "19": "/ponytail — Reducing Premature Technical Debt",
   "20": "AGENTS.md — Core Context for AI Agents",
   "21": "graphify reference: query, path, explain",
-  "22": "Process",
+  "22": "AI Surface & Multi-Agent Integration Guide",
   "23": "caveman/SKILL.md",
   "24": "ytdlp.bash",
   "25": "ztranscribe",
@@ -46,5 +46,6 @@
   "44": "diarize/container.md",
   "45": "whisper-ctl/container.md",
   "46": "ztranscribe-cli/container.md",
-  "47": "system.md"
+  "47": "system.md",
+  "48": "zt-001 - Add-static-type-checking-gate-pyright-mypy-and-JSONSchema-contract-test-for-diarize.py-JSONL-output.md"
 }

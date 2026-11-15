@@ -4,22 +4,6 @@
   "graph": {},
   "nodes": [
     {
-      "id": "agents_skills_improve_codebase_architecture_skill",
-      "label": "improve-codebase-architecture/SKILL.md",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "During the session",
-      "file_type": "document",
-      "frontmatter": {
-        "name": "improve-codebase-architecture",
-        "description": "Find deepening opportunities in a codebase, informed by the domain language in CONTEXT.md and the decisions in docs/adr/. Use when the user wants to improve architecture, find refactoring opportunities, consolidate tightly-coupled modules, or make a codebase more testable and AI-navigable."
-      },
-      "node_kind": "page",
-      "norm_label": "improve-codebase-architecture/skill.md",
-      "source_file": ".agents/skills/improve-codebase-architecture/SKILL.md",
-      "source_location": "L1"
-    },
-    {
       "id": "agents_skills_grill_with_docs_skill",
       "label": "grill-with-docs/SKILL.md",
       "_origin": "ast",
@@ -189,7 +173,7 @@
       "node_kind": "heading",
       "norm_label": "challenge against the glossary",
       "source_file": ".agents/skills/grill-with-docs/SKILL.md",
-      "source_location": "L56"
+      "source_location": "L66"
     },
     {
       "id": "agents_skills_grill_with_docs_skill_cross_reference_with_code",
@@ -201,7 +185,7 @@
       "node_kind": "heading",
       "norm_label": "cross-reference with code",
       "source_file": ".agents/skills/grill-with-docs/SKILL.md",
-      "source_location": "L68"
+      "source_location": "L78"
     },
     {
       "id": "agents_skills_grill_with_docs_skill_discuss_concrete_scenarios",
@@ -213,7 +197,7 @@
       "node_kind": "heading",
       "norm_label": "discuss concrete scenarios",
       "source_file": ".agents/skills/grill-with-docs/SKILL.md",
-      "source_location": "L64"
+      "source_location": "L74"
     },
     {
       "id": "agents_skills_grill_with_docs_skill_domain_awareness",
@@ -237,7 +221,7 @@
       "node_kind": "heading",
       "norm_label": "during the session",
       "source_file": ".agents/skills/grill-with-docs/SKILL.md",
-      "source_location": "L54"
+      "source_location": "L64"
     },
     {
       "id": "agents_skills_grill_with_docs_skill_file_structure",
@@ -252,16 +236,16 @@
       "source_location": "L22"
     },
     {
-      "id": "agents_skills_grill_with_docs_skill_offer_adrs_sparingly",
-      "label": "Offer ADRs sparingly",
+      "id": "agents_skills_grill_with_docs_skill_offer_adrs_backlog_decisions_sparingly",
+      "label": "Offer ADRs / Backlog Decisions sparingly",
       "_origin": "ast",
       "community": 0,
       "community_name": "During the session",
       "file_type": "document",
       "node_kind": "heading",
-      "norm_label": "offer adrs sparingly",
+      "norm_label": "offer adrs / backlog decisions sparingly",
       "source_file": ".agents/skills/grill-with-docs/SKILL.md",
-      "source_location": "L78"
+      "source_location": "L88"
     },
     {
       "id": "agents_skills_grill_with_docs_skill_sharpen_fuzzy_language",
@@ -273,7 +257,7 @@
       "node_kind": "heading",
       "norm_label": "sharpen fuzzy language",
       "source_file": ".agents/skills/grill-with-docs/SKILL.md",
-      "source_location": "L60"
+      "source_location": "L70"
     },
     {
       "id": "agents_skills_grill_with_docs_skill_update_context_md_inline",
@@ -285,175 +269,7 @@
       "node_kind": "heading",
       "norm_label": "update context.md inline",
       "source_file": ".agents/skills/grill-with-docs/SKILL.md",
-      "source_location": "L72"
-    },
-    {
-      "id": "agents_skills_improve_codebase_architecture_deepening",
-      "label": "DEEPENING.md",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "During the session",
-      "file_type": "document",
-      "node_kind": "page",
-      "norm_label": "deepening.md",
-      "source_file": ".agents/skills/improve-codebase-architecture/DEEPENING.md",
-      "source_location": "L1"
-    },
-    {
-      "id": "agents_skills_improve_codebase_architecture_html_report",
-      "label": "HTML-REPORT.md",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "During the session",
-      "file_type": "document",
-      "node_kind": "page",
-      "norm_label": "html-report.md",
-      "source_file": ".agents/skills/improve-codebase-architecture/HTML-REPORT.md",
-      "source_location": "L1"
-    },
-    {
-      "id": "agents_skills_improve_codebase_architecture_interface_design",
-      "label": "INTERFACE-DESIGN.md",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "During the session",
-      "file_type": "document",
-      "node_kind": "page",
-      "norm_label": "interface-design.md",
-      "source_file": ".agents/skills/improve-codebase-architecture/INTERFACE-DESIGN.md",
-      "source_location": "L1"
-    },
-    {
-      "id": "agents_skills_improve_codebase_architecture_interface_design_1_frame_the_problem_space",
-      "label": "1. Frame the problem space",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "During the session",
-      "file_type": "document",
-      "node_kind": "heading",
-      "norm_label": "1. frame the problem space",
-      "source_file": ".agents/skills/improve-codebase-architecture/INTERFACE-DESIGN.md",
-      "source_location": "L9"
-    },
-    {
-      "id": "agents_skills_improve_codebase_architecture_interface_design_2_spawn_sub_agents",
-      "label": "2. Spawn sub-agents",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "During the session",
-      "file_type": "document",
-      "node_kind": "heading",
-      "norm_label": "2. spawn sub-agents",
-      "source_file": ".agents/skills/improve-codebase-architecture/INTERFACE-DESIGN.md",
-      "source_location": "L19"
-    },
-    {
-      "id": "agents_skills_improve_codebase_architecture_interface_design_3_present_and_compare",
-      "label": "3. Present and compare",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "During the session",
-      "file_type": "document",
-      "node_kind": "heading",
-      "norm_label": "3. present and compare",
-      "source_file": ".agents/skills/improve-codebase-architecture/INTERFACE-DESIGN.md",
-      "source_location": "L40"
-    },
-    {
-      "id": "agents_skills_improve_codebase_architecture_interface_design_interface_design",
-      "label": "Interface Design",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "During the session",
-      "file_type": "document",
-      "node_kind": "heading",
-      "norm_label": "interface design",
-      "source_file": ".agents/skills/improve-codebase-architecture/INTERFACE-DESIGN.md",
-      "source_location": "L1"
-    },
-    {
-      "id": "agents_skills_improve_codebase_architecture_interface_design_process",
-      "label": "Process",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "During the session",
-      "file_type": "document",
-      "node_kind": "heading",
-      "norm_label": "process",
-      "source_file": ".agents/skills/improve-codebase-architecture/INTERFACE-DESIGN.md",
-      "source_location": "L7"
-    },
-    {
-      "id": "agents_skills_improve_codebase_architecture_language",
-      "label": "LANGUAGE.md",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "During the session",
-      "file_type": "document",
-      "node_kind": "page",
-      "norm_label": "language.md",
-      "source_file": ".agents/skills/improve-codebase-architecture/LANGUAGE.md",
-      "source_location": "L1"
-    },
-    {
-      "id": "agents_skills_improve_codebase_architecture_language_language",
-      "label": "Language",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "During the session",
-      "file_type": "document",
-      "node_kind": "heading",
-      "norm_label": "language",
-      "source_file": ".agents/skills/improve-codebase-architecture/LANGUAGE.md",
-      "source_location": "L1"
-    },
-    {
-      "id": "agents_skills_improve_codebase_architecture_language_principles",
-      "label": "Principles",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "During the session",
-      "file_type": "document",
-      "node_kind": "heading",
-      "norm_label": "principles",
-      "source_file": ".agents/skills/improve-codebase-architecture/LANGUAGE.md",
-      "source_location": "L34"
-    },
-    {
-      "id": "agents_skills_improve_codebase_architecture_language_rejected_framings",
-      "label": "Rejected framings",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "During the session",
-      "file_type": "document",
-      "node_kind": "heading",
-      "norm_label": "rejected framings",
-      "source_file": ".agents/skills/improve-codebase-architecture/LANGUAGE.md",
-      "source_location": "L49"
-    },
-    {
-      "id": "agents_skills_improve_codebase_architecture_language_relationships",
-      "label": "Relationships",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "During the session",
-      "file_type": "document",
-      "node_kind": "heading",
-      "norm_label": "relationships",
-      "source_file": ".agents/skills/improve-codebase-architecture/LANGUAGE.md",
-      "source_location": "L41"
-    },
-    {
-      "id": "agents_skills_improve_codebase_architecture_language_terms",
-      "label": "Terms",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "During the session",
-      "file_type": "document",
-      "node_kind": "heading",
-      "norm_label": "terms",
-      "source_file": ".agents/skills/improve-codebase-architecture/LANGUAGE.md",
-      "source_location": "L5"
+      "source_location": "L82"
     },
     {
       "id": "agents_skills_setup_matt_pocock_skills_skill",
@@ -1698,7 +1514,7 @@
       },
       "norm_label": "resolve_model()",
       "source_file": "recipes/yt-transcribe",
-      "source_location": "L128"
+      "source_location": "L161"
     },
     {
       "id": "recipes_yt_transcribe_usage",
@@ -1713,7 +1529,7 @@
       },
       "norm_label": "usage()",
       "source_file": "recipes/yt-transcribe",
-      "source_location": "L54"
+      "source_location": "L55"
     },
     {
       "id": "recipes_yt_transcribe_zdots_service_name",
@@ -1728,7 +1544,7 @@
       },
       "norm_label": "zdots_service_name",
       "source_file": "recipes/yt-transcribe",
-      "source_location": "L47"
+      "source_location": "L48"
     },
     {
       "id": "users_mike_github_com_just3ws_ztranscribe_bin_ztranscribe_resolve_model",
@@ -1743,7 +1559,7 @@
       },
       "norm_label": "resolve_model()",
       "source_file": "bin/ztranscribe",
-      "source_location": "L128"
+      "source_location": "L161"
     },
     {
       "id": "users_mike_github_com_just3ws_ztranscribe_bin_ztranscribe_usage",
@@ -1758,7 +1574,7 @@
       },
       "norm_label": "usage()",
       "source_file": "bin/ztranscribe",
-      "source_location": "L54"
+      "source_location": "L55"
     },
     {
       "id": "users_mike_github_com_just3ws_ztranscribe_bin_ztranscribe_zdots_service_name",
@@ -1773,14 +1589,42 @@
       },
       "norm_label": "zdots_service_name",
       "source_file": "bin/ztranscribe",
-      "source_location": "L47"
+      "source_location": "L48"
+    },
+    {
+      "id": "agents_skills_improve_codebase_architecture_skill",
+      "label": "improve-codebase-architecture/SKILL.md",
+      "_origin": "ast",
+      "community": 17,
+      "community_name": "improve-codebase-architecture/SKILL.md",
+      "file_type": "document",
+      "frontmatter": {
+        "name": "improve-codebase-architecture",
+        "description": "Find deepening opportunities in a codebase, informed by the domain language in CONTEXT.md and the decisions in docs/adr/. Use when the user wants to improve architecture, find refactoring opportunities, consolidate tightly-coupled modules, or make a codebase more testable and AI-navigable."
+      },
+      "node_kind": "page",
+      "norm_label": "improve-codebase-architecture/skill.md",
+      "source_file": ".agents/skills/improve-codebase-architecture/SKILL.md",
+      "source_location": "L1"
+    },
+    {
+      "id": "agents_skills_improve_codebase_architecture_deepening",
+      "label": "DEEPENING.md",
+      "_origin": "ast",
+      "community": 17,
+      "community_name": "improve-codebase-architecture/SKILL.md",
+      "file_type": "document",
+      "node_kind": "page",
+      "norm_label": "deepening.md",
+      "source_file": ".agents/skills/improve-codebase-architecture/DEEPENING.md",
+      "source_location": "L1"
     },
     {
       "id": "agents_skills_improve_codebase_architecture_deepening_1_in_process",
       "label": "1. In-process",
       "_origin": "ast",
       "community": 17,
-      "community_name": "Dependency categories",
+      "community_name": "improve-codebase-architecture/SKILL.md",
       "file_type": "document",
       "node_kind": "heading",
       "norm_label": "1. in-process",
@@ -1792,7 +1636,7 @@
       "label": "2. Local-substitutable",
       "_origin": "ast",
       "community": 17,
-      "community_name": "Dependency categories",
+      "community_name": "improve-codebase-architecture/SKILL.md",
       "file_type": "document",
       "node_kind": "heading",
       "norm_label": "2. local-substitutable",
@@ -1804,7 +1648,7 @@
       "label": "3. Remote but owned (Ports & Adapters)",
       "_origin": "ast",
       "community": 17,
-      "community_name": "Dependency categories",
+      "community_name": "improve-codebase-architecture/SKILL.md",
       "file_type": "document",
       "node_kind": "heading",
       "norm_label": "3. remote but owned (ports & adapters)",
@@ -1816,7 +1660,7 @@
       "label": "4. True external (Mock)",
       "_origin": "ast",
       "community": 17,
-      "community_name": "Dependency categories",
+      "community_name": "improve-codebase-architecture/SKILL.md",
       "file_type": "document",
       "node_kind": "heading",
       "norm_label": "4. true external (mock)",
@@ -1828,7 +1672,7 @@
       "label": "Deepening",
       "_origin": "ast",
       "community": 17,
-      "community_name": "Dependency categories",
+      "community_name": "improve-codebase-architecture/SKILL.md",
       "file_type": "document",
       "node_kind": "heading",
       "norm_label": "deepening",
@@ -1840,7 +1684,7 @@
       "label": "Dependency categories",
       "_origin": "ast",
       "community": 17,
-      "community_name": "Dependency categories",
+      "community_name": "improve-codebase-architecture/SKILL.md",
       "file_type": "document",
       "node_kind": "heading",
       "norm_label": "dependency categories",
@@ -1852,7 +1696,7 @@
       "label": "Seam discipline",
       "_origin": "ast",
       "community": 17,
-      "community_name": "Dependency categories",
+      "community_name": "improve-codebase-architecture/SKILL.md",
       "file_type": "document",
       "node_kind": "heading",
       "norm_label": "seam discipline",
@@ -1864,7 +1708,7 @@
       "label": "Testing strategy: replace, don't layer",
       "_origin": "ast",
       "community": 17,
-      "community_name": "Dependency categories",
+      "community_name": "improve-codebase-architecture/SKILL.md",
       "file_type": "document",
       "node_kind": "heading",
       "norm_label": "testing strategy: replace, don't layer",
@@ -1872,11 +1716,239 @@
       "source_location": "L32"
     },
     {
+      "id": "agents_skills_improve_codebase_architecture_html_report",
+      "label": "HTML-REPORT.md",
+      "_origin": "ast",
+      "community": 17,
+      "community_name": "improve-codebase-architecture/SKILL.md",
+      "file_type": "document",
+      "node_kind": "page",
+      "norm_label": "html-report.md",
+      "source_file": ".agents/skills/improve-codebase-architecture/HTML-REPORT.md",
+      "source_location": "L1"
+    },
+    {
+      "id": "agents_skills_improve_codebase_architecture_interface_design",
+      "label": "INTERFACE-DESIGN.md",
+      "_origin": "ast",
+      "community": 17,
+      "community_name": "improve-codebase-architecture/SKILL.md",
+      "file_type": "document",
+      "node_kind": "page",
+      "norm_label": "interface-design.md",
+      "source_file": ".agents/skills/improve-codebase-architecture/INTERFACE-DESIGN.md",
+      "source_location": "L1"
+    },
+    {
+      "id": "agents_skills_improve_codebase_architecture_interface_design_1_frame_the_problem_space",
+      "label": "1. Frame the problem space",
+      "_origin": "ast",
+      "community": 17,
+      "community_name": "improve-codebase-architecture/SKILL.md",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "1. frame the problem space",
+      "source_file": ".agents/skills/improve-codebase-architecture/INTERFACE-DESIGN.md",
+      "source_location": "L9"
+    },
+    {
+      "id": "agents_skills_improve_codebase_architecture_interface_design_2_spawn_sub_agents",
+      "label": "2. Spawn sub-agents",
+      "_origin": "ast",
+      "community": 17,
+      "community_name": "improve-codebase-architecture/SKILL.md",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "2. spawn sub-agents",
+      "source_file": ".agents/skills/improve-codebase-architecture/INTERFACE-DESIGN.md",
+      "source_location": "L19"
+    },
+    {
+      "id": "agents_skills_improve_codebase_architecture_interface_design_3_present_and_compare",
+      "label": "3. Present and compare",
+      "_origin": "ast",
+      "community": 17,
+      "community_name": "improve-codebase-architecture/SKILL.md",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "3. present and compare",
+      "source_file": ".agents/skills/improve-codebase-architecture/INTERFACE-DESIGN.md",
+      "source_location": "L40"
+    },
+    {
+      "id": "agents_skills_improve_codebase_architecture_interface_design_interface_design",
+      "label": "Interface Design",
+      "_origin": "ast",
+      "community": 17,
+      "community_name": "improve-codebase-architecture/SKILL.md",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "interface design",
+      "source_file": ".agents/skills/improve-codebase-architecture/INTERFACE-DESIGN.md",
+      "source_location": "L1"
+    },
+    {
+      "id": "agents_skills_improve_codebase_architecture_interface_design_process",
+      "label": "Process",
+      "_origin": "ast",
+      "community": 17,
+      "community_name": "improve-codebase-architecture/SKILL.md",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "process",
+      "source_file": ".agents/skills/improve-codebase-architecture/INTERFACE-DESIGN.md",
+      "source_location": "L7"
+    },
+    {
+      "id": "agents_skills_improve_codebase_architecture_language",
+      "label": "LANGUAGE.md",
+      "_origin": "ast",
+      "community": 17,
+      "community_name": "improve-codebase-architecture/SKILL.md",
+      "file_type": "document",
+      "node_kind": "page",
+      "norm_label": "language.md",
+      "source_file": ".agents/skills/improve-codebase-architecture/LANGUAGE.md",
+      "source_location": "L1"
+    },
+    {
+      "id": "agents_skills_improve_codebase_architecture_language_language",
+      "label": "Language",
+      "_origin": "ast",
+      "community": 17,
+      "community_name": "improve-codebase-architecture/SKILL.md",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "language",
+      "source_file": ".agents/skills/improve-codebase-architecture/LANGUAGE.md",
+      "source_location": "L1"
+    },
+    {
+      "id": "agents_skills_improve_codebase_architecture_language_principles",
+      "label": "Principles",
+      "_origin": "ast",
+      "community": 17,
+      "community_name": "improve-codebase-architecture/SKILL.md",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "principles",
+      "source_file": ".agents/skills/improve-codebase-architecture/LANGUAGE.md",
+      "source_location": "L34"
+    },
+    {
+      "id": "agents_skills_improve_codebase_architecture_language_rejected_framings",
+      "label": "Rejected framings",
+      "_origin": "ast",
+      "community": 17,
+      "community_name": "improve-codebase-architecture/SKILL.md",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "rejected framings",
+      "source_file": ".agents/skills/improve-codebase-architecture/LANGUAGE.md",
+      "source_location": "L49"
+    },
+    {
+      "id": "agents_skills_improve_codebase_architecture_language_relationships",
+      "label": "Relationships",
+      "_origin": "ast",
+      "community": 17,
+      "community_name": "improve-codebase-architecture/SKILL.md",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "relationships",
+      "source_file": ".agents/skills/improve-codebase-architecture/LANGUAGE.md",
+      "source_location": "L41"
+    },
+    {
+      "id": "agents_skills_improve_codebase_architecture_language_terms",
+      "label": "Terms",
+      "_origin": "ast",
+      "community": 17,
+      "community_name": "improve-codebase-architecture/SKILL.md",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "terms",
+      "source_file": ".agents/skills/improve-codebase-architecture/LANGUAGE.md",
+      "source_location": "L5"
+    },
+    {
+      "id": "agents_skills_improve_codebase_architecture_skill_1_explore",
+      "label": "1. Explore",
+      "_origin": "ast",
+      "community": 17,
+      "community_name": "improve-codebase-architecture/SKILL.md",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "1. explore",
+      "source_file": ".agents/skills/improve-codebase-architecture/SKILL.md",
+      "source_location": "L33"
+    },
+    {
+      "id": "agents_skills_improve_codebase_architecture_skill_2_present_candidates_as_an_html_report",
+      "label": "2. Present candidates as an HTML report",
+      "_origin": "ast",
+      "community": 17,
+      "community_name": "improve-codebase-architecture/SKILL.md",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "2. present candidates as an html report",
+      "source_file": ".agents/skills/improve-codebase-architecture/SKILL.md",
+      "source_location": "L47"
+    },
+    {
+      "id": "agents_skills_improve_codebase_architecture_skill_3_grilling_loop",
+      "label": "3. Grilling loop",
+      "_origin": "ast",
+      "community": 17,
+      "community_name": "improve-codebase-architecture/SKILL.md",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "3. grilling loop",
+      "source_file": ".agents/skills/improve-codebase-architecture/SKILL.md",
+      "source_location": "L72"
+    },
+    {
+      "id": "agents_skills_improve_codebase_architecture_skill_glossary",
+      "label": "Glossary",
+      "_origin": "ast",
+      "community": 17,
+      "community_name": "improve-codebase-architecture/SKILL.md",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "glossary",
+      "source_file": ".agents/skills/improve-codebase-architecture/SKILL.md",
+      "source_location": "L10"
+    },
+    {
+      "id": "agents_skills_improve_codebase_architecture_skill_improve_codebase_architecture",
+      "label": "Improve Codebase Architecture",
+      "_origin": "ast",
+      "community": 17,
+      "community_name": "improve-codebase-architecture/SKILL.md",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "improve codebase architecture",
+      "source_file": ".agents/skills/improve-codebase-architecture/SKILL.md",
+      "source_location": "L6"
+    },
+    {
+      "id": "agents_skills_improve_codebase_architecture_skill_process",
+      "label": "Process",
+      "_origin": "ast",
+      "community": 17,
+      "community_name": "improve-codebase-architecture/SKILL.md",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "process",
+      "source_file": ".agents/skills/improve-codebase-architecture/SKILL.md",
+      "source_location": "L31"
+    },
+    {
       "id": "agents_skills_system_cartography_skill",
       "label": "system-cartography/SKILL.md",
       "_origin": "ast",
       "community": 18,
-      "community_name": "2. Standard Workflows by Application",
+      "community_name": "System Cartography & Schema Topology",
       "file_type": "document",
       "frontmatter": {
         "name": "system-cartography",
@@ -1892,7 +1964,7 @@
       "label": "1. Core Principles",
       "_origin": "ast",
       "community": 18,
-      "community_name": "2. Standard Workflows by Application",
+      "community_name": "System Cartography & Schema Topology",
       "file_type": "document",
       "node_kind": "heading",
       "norm_label": "1. core principles",
@@ -1904,7 +1976,7 @@
       "label": "2. Standard Workflows by Application",
       "_origin": "ast",
       "community": 18,
-      "community_name": "2. Standard Workflows by Application",
+      "community_name": "System Cartography & Schema Topology",
       "file_type": "document",
       "node_kind": "heading",
       "norm_label": "2. standard workflows by application",
@@ -1912,23 +1984,35 @@
       "source_location": "L36"
     },
     {
-      "id": "agents_skills_system_cartography_skill_3_system_map_documentation",
-      "label": "3. System Map Documentation",
+      "id": "agents_skills_system_cartography_skill_3_c4_architecture_ast_graph_integration_groma_md_graphify",
+      "label": "3. C4 Architecture & AST Graph Integration (`Groma.md` + `graphify`)",
       "_origin": "ast",
       "community": 18,
-      "community_name": "2. Standard Workflows by Application",
+      "community_name": "System Cartography & Schema Topology",
       "file_type": "document",
       "node_kind": "heading",
-      "norm_label": "3. system map documentation",
+      "norm_label": "3. c4 architecture & ast graph integration (`groma.md` + `graphify`)",
       "source_file": ".agents/skills/system-cartography/SKILL.md",
       "source_location": "L73"
+    },
+    {
+      "id": "agents_skills_system_cartography_skill_4_system_map_documentation",
+      "label": "4. System Map Documentation",
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "System Cartography & Schema Topology",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "4. system map documentation",
+      "source_file": ".agents/skills/system-cartography/SKILL.md",
+      "source_location": "L81"
     },
     {
       "id": "agents_skills_system_cartography_skill_context_engine_my_context_engine",
       "label": "Context Engine (`~/my/context-engine`)",
       "_origin": "ast",
       "community": 18,
-      "community_name": "2. Standard Workflows by Application",
+      "community_name": "System Cartography & Schema Topology",
       "file_type": "document",
       "node_kind": "heading",
       "norm_label": "context engine (`~/my/context-engine`)",
@@ -1940,7 +2024,7 @@
       "label": "Hallway (`~/github.com/just3ws/hallway`)",
       "_origin": "ast",
       "community": 18,
-      "community_name": "2. Standard Workflows by Application",
+      "community_name": "System Cartography & Schema Topology",
       "file_type": "document",
       "node_kind": "heading",
       "norm_label": "hallway (`~/github.com/just3ws/hallway`)",
@@ -1952,7 +2036,7 @@
       "label": "System Cartography & Schema Topology",
       "_origin": "ast",
       "community": 18,
-      "community_name": "2. Standard Workflows by Application",
+      "community_name": "System Cartography & Schema Topology",
       "file_type": "document",
       "node_kind": "heading",
       "norm_label": "system cartography & schema topology",
@@ -1964,7 +2048,7 @@
       "label": "WWWorkRemote (`~/github.com/wwworkremote/wwworkremote`)",
       "_origin": "ast",
       "community": 18,
-      "community_name": "2. Standard Workflows by Application",
+      "community_name": "System Cartography & Schema Topology",
       "file_type": "document",
       "node_kind": "heading",
       "norm_label": "wwworkremote (`~/github.com/wwworkremote/wwworkremote`)",
@@ -2475,7 +2559,7 @@
       "node_kind": "heading",
       "norm_label": "backlog",
       "source_file": "AGENTS.md",
-      "source_location": "L28"
+      "source_location": "L29"
     },
     {
       "id": "agents_groma",
@@ -2487,7 +2571,7 @@
       "node_kind": "heading",
       "norm_label": "groma",
       "source_file": "AGENTS.md",
-      "source_location": "L33"
+      "source_location": "L34"
     },
     {
       "id": "agents_non_negotiable_rules",
@@ -2586,76 +2670,64 @@
       "source_location": "L61"
     },
     {
-      "id": "agents_skills_improve_codebase_architecture_skill_1_explore",
-      "label": "1. Explore",
+      "id": "docs_agents_ai_surface",
+      "label": "ai-surface.md",
       "_origin": "ast",
       "community": 22,
-      "community_name": "Process",
+      "community_name": "AI Surface & Multi-Agent Integration Guide",
       "file_type": "document",
-      "node_kind": "heading",
-      "norm_label": "1. explore",
-      "source_file": ".agents/skills/improve-codebase-architecture/SKILL.md",
-      "source_location": "L33"
+      "node_kind": "page",
+      "norm_label": "ai-surface.md",
+      "source_file": "docs/agents/ai-surface.md",
+      "source_location": "L1"
     },
     {
-      "id": "agents_skills_improve_codebase_architecture_skill_2_present_candidates_as_an_html_report",
-      "label": "2. Present candidates as an HTML report",
+      "id": "docs_agents_ai_surface_1_environment_posture_home_vs_work",
+      "label": "1. Environment Posture (Home vs. Work)",
       "_origin": "ast",
       "community": 22,
-      "community_name": "Process",
+      "community_name": "AI Surface & Multi-Agent Integration Guide",
       "file_type": "document",
       "node_kind": "heading",
-      "norm_label": "2. present candidates as an html report",
-      "source_file": ".agents/skills/improve-codebase-architecture/SKILL.md",
-      "source_location": "L47"
+      "norm_label": "1. environment posture (home vs. work)",
+      "source_file": "docs/agents/ai-surface.md",
+      "source_location": "L5"
     },
     {
-      "id": "agents_skills_improve_codebase_architecture_skill_3_grilling_loop",
-      "label": "3. Grilling loop",
+      "id": "docs_agents_ai_surface_2_per_agent_integration_requirements",
+      "label": "2. Per-Agent Integration Requirements",
       "_origin": "ast",
       "community": 22,
-      "community_name": "Process",
+      "community_name": "AI Surface & Multi-Agent Integration Guide",
       "file_type": "document",
       "node_kind": "heading",
-      "norm_label": "3. grilling loop",
-      "source_file": ".agents/skills/improve-codebase-architecture/SKILL.md",
-      "source_location": "L72"
+      "norm_label": "2. per-agent integration requirements",
+      "source_file": "docs/agents/ai-surface.md",
+      "source_location": "L12"
     },
     {
-      "id": "agents_skills_improve_codebase_architecture_skill_glossary",
-      "label": "Glossary",
+      "id": "docs_agents_ai_surface_3_shared_non_negotiable_rules",
+      "label": "3. Shared Non-Negotiable Rules",
       "_origin": "ast",
       "community": 22,
-      "community_name": "Process",
+      "community_name": "AI Surface & Multi-Agent Integration Guide",
       "file_type": "document",
       "node_kind": "heading",
-      "norm_label": "glossary",
-      "source_file": ".agents/skills/improve-codebase-architecture/SKILL.md",
-      "source_location": "L10"
+      "norm_label": "3. shared non-negotiable rules",
+      "source_file": "docs/agents/ai-surface.md",
+      "source_location": "L35"
     },
     {
-      "id": "agents_skills_improve_codebase_architecture_skill_improve_codebase_architecture",
-      "label": "Improve Codebase Architecture",
+      "id": "docs_agents_ai_surface_ai_surface_multi_agent_integration_guide",
+      "label": "AI Surface & Multi-Agent Integration Guide",
       "_origin": "ast",
       "community": 22,
-      "community_name": "Process",
+      "community_name": "AI Surface & Multi-Agent Integration Guide",
       "file_type": "document",
       "node_kind": "heading",
-      "norm_label": "improve codebase architecture",
-      "source_file": ".agents/skills/improve-codebase-architecture/SKILL.md",
-      "source_location": "L6"
-    },
-    {
-      "id": "agents_skills_improve_codebase_architecture_skill_process",
-      "label": "Process",
-      "_origin": "ast",
-      "community": 22,
-      "community_name": "Process",
-      "file_type": "document",
-      "node_kind": "heading",
-      "norm_label": "process",
-      "source_file": ".agents/skills/improve-codebase-architecture/SKILL.md",
-      "source_location": "L31"
+      "norm_label": "ai surface & multi-agent integration guide",
+      "source_file": "docs/agents/ai-surface.md",
+      "source_location": "L1"
     },
     {
       "id": "agents_skills_caveman_skill",
@@ -4135,6 +4207,64 @@
       "source_location": "L1"
     },
     {
+      "id": "backlog_tasks_zt_001_add_static_type_checking_gate_pyright_mypy_and_jsonschema_contract_test_for_diarize_py_jsonl_output",
+      "label": "zt-001 - Add-static-type-checking-gate-pyright-mypy-and-JSONSchema-contract-test-for-diarize.py-JSONL-output.md",
+      "_origin": "ast",
+      "community": 48,
+      "community_name": "zt-001 - Add-static-type-checking-gate-pyright-mypy-and-JSONSchema-contract-test-for-diarize.py-JSONL-output.md",
+      "file_type": "document",
+      "frontmatter": {
+        "id": "ZT-001",
+        "title": "&gt;-",
+        "status": "To Do",
+        "assignee": "[]",
+        "created_date": "2026-11-14T22:48:00Z",
+        "dependencies": "[]",
+        "priority": "high",
+        "ordinal": "1000"
+      },
+      "node_kind": "page",
+      "norm_label": "zt-001 - add-static-type-checking-gate-pyright-mypy-and-jsonschema-contract-test-for-diarize.py-jsonl-output.md",
+      "source_file": "backlog/tasks/zt-001 - Add-static-type-checking-gate-pyright-mypy-and-JSONSchema-contract-test-for-diarize.py-JSONL-output.md",
+      "source_location": "L1"
+    },
+    {
+      "id": "backlog_tasks_zt_001_add_static_type_checking_gate_pyright_mypy_and_jsonschema_contract_test_for_diarize_py_jsonl_output_acceptance_criteria",
+      "label": "Acceptance Criteria",
+      "_origin": "ast",
+      "community": 48,
+      "community_name": "zt-001 - Add-static-type-checking-gate-pyright-mypy-and-JSONSchema-contract-test-for-diarize.py-JSONL-output.md",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "acceptance criteria",
+      "source_file": "backlog/tasks/zt-001 - Add-static-type-checking-gate-pyright-mypy-and-JSONSchema-contract-test-for-diarize.py-JSONL-output.md",
+      "source_location": "L23"
+    },
+    {
+      "id": "backlog_tasks_zt_001_add_static_type_checking_gate_pyright_mypy_and_jsonschema_contract_test_for_diarize_py_jsonl_output_definition_of_done",
+      "label": "Definition of Done",
+      "_origin": "ast",
+      "community": 48,
+      "community_name": "zt-001 - Add-static-type-checking-gate-pyright-mypy-and-JSONSchema-contract-test-for-diarize.py-JSONL-output.md",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "definition of done",
+      "source_file": "backlog/tasks/zt-001 - Add-static-type-checking-gate-pyright-mypy-and-JSONSchema-contract-test-for-diarize.py-JSONL-output.md",
+      "source_location": "L29"
+    },
+    {
+      "id": "backlog_tasks_zt_001_add_static_type_checking_gate_pyright_mypy_and_jsonschema_contract_test_for_diarize_py_jsonl_output_description",
+      "label": "Description",
+      "_origin": "ast",
+      "community": 48,
+      "community_name": "zt-001 - Add-static-type-checking-gate-pyright-mypy-and-JSONSchema-contract-test-for-diarize.py-JSONL-output.md",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "description",
+      "source_file": "backlog/tasks/zt-001 - Add-static-type-checking-gate-pyright-mypy-and-JSONSchema-contract-test-for-diarize.py-JSONL-output.md",
+      "source_location": "L17"
+    },
+    {
       "id": "bin_whisper_ctl",
       "label": "whisper-ctl",
       "_origin": "ast",
@@ -5325,7 +5455,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "bin/ztranscribe",
-      "source_location": "L120",
+      "source_location": "L132",
       "weight": 1.0
     },
     {
@@ -5337,7 +5467,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "bin/ztranscribe",
-      "source_location": "L154",
+      "source_location": "L187",
       "weight": 1.0
     },
     {
@@ -5349,7 +5479,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "recipes/yt-transcribe",
-      "source_location": "L120",
+      "source_location": "L132",
       "weight": 1.0
     },
     {
@@ -5361,7 +5491,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "recipes/yt-transcribe",
-      "source_location": "L154",
+      "source_location": "L187",
       "weight": 1.0
     },
     {
@@ -5721,7 +5851,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "recipes/transcribe",
-      "source_location": "L43",
+      "source_location": "L54",
       "weight": 1.0
     },
     {
@@ -5765,7 +5895,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "AGENTS.md",
-      "source_location": "L28",
+      "source_location": "L29",
       "weight": 1.0
     },
     {
@@ -5776,7 +5906,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "AGENTS.md",
-      "source_location": "L33",
+      "source_location": "L34",
       "weight": 1.0
     },
     {
@@ -6645,7 +6775,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": ".agents/skills/grill-with-docs/SKILL.md",
-      "source_location": "L54",
+      "source_location": "L64",
       "weight": 1.0
     },
     {
@@ -6667,7 +6797,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": ".agents/skills/grill-with-docs/SKILL.md",
-      "source_location": "L56",
+      "source_location": "L66",
       "weight": 1.0
     },
     {
@@ -6678,7 +6808,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": ".agents/skills/grill-with-docs/SKILL.md",
-      "source_location": "L60",
+      "source_location": "L70",
       "weight": 1.0
     },
     {
@@ -6689,7 +6819,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": ".agents/skills/grill-with-docs/SKILL.md",
-      "source_location": "L64",
+      "source_location": "L74",
       "weight": 1.0
     },
     {
@@ -6700,7 +6830,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": ".agents/skills/grill-with-docs/SKILL.md",
-      "source_location": "L68",
+      "source_location": "L78",
       "weight": 1.0
     },
     {
@@ -6711,18 +6841,18 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": ".agents/skills/grill-with-docs/SKILL.md",
-      "source_location": "L72",
+      "source_location": "L82",
       "weight": 1.0
     },
     {
       "source": "agents_skills_grill_with_docs_skill_during_the_session",
-      "target": "agents_skills_grill_with_docs_skill_offer_adrs_sparingly",
+      "target": "agents_skills_grill_with_docs_skill_offer_adrs_backlog_decisions_sparingly",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": ".agents/skills/grill-with-docs/SKILL.md",
-      "source_location": "L78",
+      "source_location": "L88",
       "weight": 1.0
     },
     {
@@ -7849,13 +7979,24 @@
     },
     {
       "source": "agents_skills_system_cartography_skill_system_cartography_schema_topology",
-      "target": "agents_skills_system_cartography_skill_3_system_map_documentation",
+      "target": "agents_skills_system_cartography_skill_3_c4_architecture_ast_graph_integration_groma_md_graphify",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": ".agents/skills/system-cartography/SKILL.md",
       "source_location": "L73",
+      "weight": 1.0
+    },
+    {
+      "source": "agents_skills_system_cartography_skill_system_cartography_schema_topology",
+      "target": "agents_skills_system_cartography_skill_4_system_map_documentation",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": ".agents/skills/system-cartography/SKILL.md",
+      "source_location": "L81",
       "weight": 1.0
     },
     {
@@ -8651,6 +8792,39 @@
       "weight": 1.0
     },
     {
+      "source": "backlog_tasks_zt_001_add_static_type_checking_gate_pyright_mypy_and_jsonschema_contract_test_for_diarize_py_jsonl_output",
+      "target": "backlog_tasks_zt_001_add_static_type_checking_gate_pyright_mypy_and_jsonschema_contract_test_for_diarize_py_jsonl_output_description",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backlog/tasks/zt-001 - Add-static-type-checking-gate-pyright-mypy-and-JSONSchema-contract-test-for-diarize.py-JSONL-output.md",
+      "source_location": "L17",
+      "weight": 1.0
+    },
+    {
+      "source": "backlog_tasks_zt_001_add_static_type_checking_gate_pyright_mypy_and_jsonschema_contract_test_for_diarize_py_jsonl_output",
+      "target": "backlog_tasks_zt_001_add_static_type_checking_gate_pyright_mypy_and_jsonschema_contract_test_for_diarize_py_jsonl_output_acceptance_criteria",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backlog/tasks/zt-001 - Add-static-type-checking-gate-pyright-mypy-and-JSONSchema-contract-test-for-diarize.py-JSONL-output.md",
+      "source_location": "L23",
+      "weight": 1.0
+    },
+    {
+      "source": "backlog_tasks_zt_001_add_static_type_checking_gate_pyright_mypy_and_jsonschema_contract_test_for_diarize_py_jsonl_output",
+      "target": "backlog_tasks_zt_001_add_static_type_checking_gate_pyright_mypy_and_jsonschema_contract_test_for_diarize_py_jsonl_output_definition_of_done",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backlog/tasks/zt-001 - Add-static-type-checking-gate-pyright-mypy-and-JSONSchema-contract-test-for-diarize.py-JSONL-output.md",
+      "source_location": "L29",
+      "weight": 1.0
+    },
+    {
       "source": "bin_whisper_ctl",
       "target": "bin_whisper_ctl__entry",
       "relation": "contains",
@@ -8670,6 +8844,50 @@
       "confidence_score": 1.0,
       "source_file": "bin/ztranscribe",
       "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "docs_agents_ai_surface",
+      "target": "docs_agents_ai_surface_ai_surface_multi_agent_integration_guide",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/agents/ai-surface.md",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "docs_agents_ai_surface_ai_surface_multi_agent_integration_guide",
+      "target": "docs_agents_ai_surface_2_per_agent_integration_requirements",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/agents/ai-surface.md",
+      "source_location": "L12",
+      "weight": 1.0
+    },
+    {
+      "source": "docs_agents_ai_surface_ai_surface_multi_agent_integration_guide",
+      "target": "docs_agents_ai_surface_3_shared_non_negotiable_rules",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/agents/ai-surface.md",
+      "source_location": "L35",
+      "weight": 1.0
+    },
+    {
+      "source": "docs_agents_ai_surface_ai_surface_multi_agent_integration_guide",
+      "target": "docs_agents_ai_surface_1_environment_posture_home_vs_work",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/agents/ai-surface.md",
+      "source_location": "L5",
       "weight": 1.0
     },
     {
@@ -8977,7 +9195,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "bin/ztranscribe",
-      "source_location": "L128",
+      "source_location": "L161",
       "weight": 1.0
     },
     {
@@ -8988,7 +9206,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "bin/ztranscribe",
-      "source_location": "L47",
+      "source_location": "L48",
       "weight": 1.0
     },
     {
@@ -8999,7 +9217,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "bin/ztranscribe",
-      "source_location": "L54",
+      "source_location": "L55",
       "weight": 1.0
     },
     {
@@ -9417,7 +9635,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "recipes/yt-transcribe",
-      "source_location": "L128",
+      "source_location": "L161",
       "weight": 1.0
     },
     {
@@ -9428,7 +9646,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "recipes/yt-transcribe",
-      "source_location": "L47",
+      "source_location": "L48",
       "weight": 1.0
     },
     {
@@ -9439,7 +9657,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "recipes/yt-transcribe",
-      "source_location": "L54",
+      "source_location": "L55",
       "weight": 1.0
     },
     {
@@ -9450,7 +9668,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": ".agents/skills/grill-with-docs/SKILL.md",
-      "source_location": "L74",
+      "source_location": "L84",
       "weight": 1.0
     },
     {
@@ -9461,7 +9679,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": ".agents/skills/grill-with-docs/SKILL.md",
-      "source_location": "L86",
+      "source_location": "L97",
       "weight": 1.0
     },
     {
@@ -9765,5 +9983,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "ec92e50acada607ce95b965a874e542009a8748e"
+  "built_at_commit": "d919f5fc5bff79c9b03b08d6cef6c37a15693d59"
 }
