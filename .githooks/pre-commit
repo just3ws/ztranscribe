@@ -1,0 +1,20 @@
+#!/usr/bin/env zsh
+# .githooks/pre-commit — fast staged-file shellcheck gate for ztranscribe.
+set -euo pipefail
+
+repo_root="$(git rev-parse --show-toplevel)"
+cd "$repo_root"
+
+staged=("${(@f)$(git diff --cached --name-only --diff-filter=ACM)}")
+(( ${#staged[@]} )) || exit 0
+
+sh_files=()
+for f in "${staged[@]}"; do
+  case "$f" in
+    bin/*|*.sh|*.bash) [[ -f "$f" ]] && sh_files+=("$f") ;;
+  esac
+done
+
+if (( ${#sh_files[@]} )) && command -v shellcheck >/dev/null 2>&1; then
+  shellcheck -x -S error "${sh_files[@]}"
+fi
