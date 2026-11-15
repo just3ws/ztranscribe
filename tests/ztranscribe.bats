@@ -31,6 +31,7 @@ setup() {
 }
 
 @test "diarize --help exits 0" {
+  command -v uv >/dev/null 2>&1 || skip "uv not installed"
   run "$ZTRANSCRIBE_ROOT/bin/diarize" --help
   [ "$status" -eq 0 ]
   [[ "$output" == *"Diarize audio"* ]]
