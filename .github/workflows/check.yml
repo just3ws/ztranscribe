@@ -27,6 +27,9 @@ jobs:
           for file in bin/whisper-ctl recipes/yt-transcribe recipes/transcribe lib/*.bash; do
             bash -n "$file"
           done
+          if ! command -v shellcheck >/dev/null 2>&1; then
+            brew install shellcheck
+          fi
           shellcheck -x bin/whisper-ctl recipes/yt-transcribe recipes/transcribe
 
       - name: Lint manpages
