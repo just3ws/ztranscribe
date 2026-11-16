@@ -7,4 +7,4 @@ groma:
   id: ztranscribe
 ---
 
-Standalone transcription and speaker diarization engine for macOS Apple Silicon (Metal GPU) consumed by zdots and media-pipeline.
+Standalone macOS Apple Silicon (Metal/MPS) transcription and speaker diarization engine consumed directly from the terminal or by zdots and media-pipeline. Runs as CLI invocations without a background daemon.
