@@ -137,3 +137,27 @@ jsonschema.Draft202012Validator(schema).validate(data)
   run uvx mypy --strict --ignore-missing-imports "$ZTRANSCRIBE_ROOT/bin/diarize"
   [ "$status" -eq 0 ]
 }
+
+@test "ztranscribe doctor --json matches doctor.schema.json and reports unhealthy when models dir is empty" {
+  local empty_dir
+  empty_dir="$(mktemp -d)"
+
+  run env ZDOTS_WHISPER_MODELS_DIR="$empty_dir" "$ZTRANSCRIBE_ROOT/bin/ztranscribe" doctor --json
+  [ "$status" -eq 1 ]
+  local payload="$output"
+
+  run jq -r '.schema_version + ":" + .status + ":" + (.profiles.standard.present | tostring)' <<< "$payload"
+  [ "$output" = "ztranscribe.doctor.v1:unhealthy:false" ]
+
+  if command -v uv >/dev/null 2>&1; then
+    run uv run --with jsonschema python3 -c '
+import json, sys, jsonschema
+schema = json.load(open(sys.argv[1]))
+data = json.loads(sys.argv[2])
+jsonschema.Draft202012Validator(schema).validate(data)
+' "$ZTRANSCRIBE_ROOT/schemas/doctor.schema.json" "$payload"
+    [ "$status" -eq 0 ]
+  fi
+
+  rm -rf "$empty_dir"
+}

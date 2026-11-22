@@ -6,7 +6,7 @@
   "4": "tdd/SKILL.md",
   "5": "model-store.bash",
   "6": "Process",
-  "7": "Process",
+  "7": "properties",
   "8": "HTML Report Format",
   "9": "runtime.bash",
   "10": "Diagnose",
@@ -16,7 +16,7 @@
   "14": "to-prd/SKILL.md",
   "15": "Writing Skills",
   "16": "yt-transcribe script",
-  "17": "improve-codebase-architecture/SKILL.md",
+  "17": "Dependency categories",
   "18": "System Cartography & Schema Topology",
   "19": "/ponytail — Reducing Premature Technical Debt",
   "20": "AGENTS.md — Core Context for AI Agents",
@@ -49,5 +49,12 @@
   "47": "system.md",
   "48": "zt-001 - Add-static-type-checking-gate-pyright-mypy-and-JSONSchema-contract-test-for-diarize.py-JSONL-output.md",
   "49": "ai-summary.bash",
-  "50": "cli-help.bash"
+  "50": "cli-help.bash",
+  "51": "properties",
+  "52": "properties",
+  "53": "properties",
+  "54": "items",
+  "55": "diarization-sidecar.schema.json",
+  "56": "doctor.schema.json",
+  "57": "doctor.bash"
 }

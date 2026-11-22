@@ -1,16 +1,16 @@
 # Graph Report - ztranscribe  (2026-11-22)
 
 ## Corpus Check
-- 83 files · ~37,694 words
+- 86 files · ~38,726 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 436 nodes · 438 edges · 51 communities (33 shown, 14 thin omitted)
+- 587 nodes · 591 edges · 58 communities (40 shown, 14 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `a1737afd`
+- Built from commit: `e97d4675`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -22,7 +22,7 @@
 - tdd/SKILL.md
 - model-store.bash
 - Process
-- Process
+- properties
 - HTML Report Format
 - runtime.bash
 - Diagnose
@@ -32,7 +32,7 @@
 - to-prd/SKILL.md
 - Writing Skills
 - yt-transcribe script
-- improve-codebase-architecture/SKILL.md
+- Dependency categories
 - System Cartography & Schema Topology
 - /ponytail — Reducing Premature Technical Debt
 - AGENTS.md — Core Context for AI Agents
@@ -62,18 +62,25 @@
 - zt-001 - Add-static-type-checking-gate-pyright-mypy-and-JSONSchema-contract-test-for-diarize.py-JSONL-output.md
 - ai-summary.bash
 - cli-help.bash
+- properties
+- properties
+- properties
+- items
+- diarization-sidecar.schema.json
+- doctor.schema.json
+- doctor.bash
 
 ## God Nodes (most connected - your core abstractions)
 1. `What You Must Do When Invoked` - 12 edges
 2. `zdots_meta_resolve_yaml()` - 10 edges
 3. `/graphify` - 10 edges
 4. `Triage` - 9 edges
-5. `graphify reference: extra exports and benchmark` - 8 edges
-6. `HTML Report Format` - 8 edges
-7. `Process` - 8 edges
-8. `Writing Skills` - 8 edges
-9. `Diagnose` - 7 edges
-10. `During the session` - 7 edges
+5. `required` - 8 edges
+6. `required` - 8 edges
+7. `required` - 8 edges
+8. `graphify reference: extra exports and benchmark` - 8 edges
+9. `HTML Report Format` - 8 edges
+10. `Process` - 8 edges
 
 ## Surprising Connections (you probably didn't know these)
 - None detected - all connections are within the same source files.
@@ -81,11 +88,11 @@
 ## Import Cycles
 - None detected.
 
-## Communities (51 total, 14 thin omitted)
+## Communities (58 total, 14 thin omitted)
 
 ### Community 0 - "During the session"
-Cohesion: 0.09
-Nodes (19): ADR Format, Numbering, Optional sections, Template, What qualifies, When to offer an ADR, CONTEXT.md Format, Rules (+11 more)
+Cohesion: 0.05
+Nodes (35): ADR Format, Numbering, Optional sections, Template, What qualifies, When to offer an ADR, CONTEXT.md Format, Rules (+27 more)
 
 ### Community 1 - "setup-matt-pocock-skills/SKILL.md"
 Cohesion: 0.06
@@ -108,12 +115,12 @@ Cohesion: 0.57
 Nodes (6): model-store.bash script, _model_err(), _model_hf_sha256(), _model_log(), zdots_model_download(), zdots_model_verify()
 
 ### Community 6 - "Process"
-Cohesion: 0.12
-Nodes (15): 1. State the question, 2. Pick the language, 3. Isolate the logic in a portable module, 4. Build the smallest TUI that exposes the state, 5. Make it runnable in one command, 6. Hand it over, 7. Capture the answer, Anti-patterns (+7 more)
+Cohesion: 0.07
+Nodes (28): 1. State the question, 2. Pick the language, 3. Isolate the logic in a portable module, 4. Build the smallest TUI that exposes the state, 5. Make it runnable in one command, 6. Hand it over, 7. Capture the answer, Anti-patterns (+20 more)
 
-### Community 7 - "Process"
-Cohesion: 0.15
-Nodes (13): 1. State the question and pick N, 2. Generate radically different variants, 3. Wire them together, 4. Build the floating switcher, 5. Hand it over, 6. Capture the answer and clean up, Anti-patterns, Process (+5 more)
+### Community 7 - "properties"
+Cohesion: 0.08
+Nodes (28): model_file, path, present, size_gb, string, additionalProperties, properties, required (+20 more)
 
 ### Community 8 - "HTML Report Format"
 Cohesion: 0.15
@@ -147,9 +154,9 @@ Nodes (8): Description Requirements, Process, Review Checklist, SKILL.md Templat
 Cohesion: 0.33
 Nodes (7): yt-transcribe script, resolve_model(), usage(), ZDOTS_SERVICE_NAME, resolve_model(), usage(), ZDOTS_SERVICE_NAME
 
-### Community 17 - "improve-codebase-architecture/SKILL.md"
-Cohesion: 0.08
-Nodes (24): 1. In-process, 2. Local-substitutable, 3. Remote but owned (Ports & Adapters), 4. True external (Mock), Deepening, Dependency categories, Seam discipline, Testing strategy: replace, don't layer (+16 more)
+### Community 17 - "Dependency categories"
+Cohesion: 0.25
+Nodes (8): 1. In-process, 2. Local-substitutable, 3. Remote but owned (Ports & Adapters), 4. True external (Mock), Deepening, Dependency categories, Seam discipline, Testing strategy: replace, don't layer
 
 ### Community 18 - "System Cartography & Schema Topology"
 Cohesion: 0.22
@@ -212,28 +219,56 @@ Cohesion: 0.60
 Nodes (5): whisper-ctl script, cmd_download(), cmd_install(), cmd_transcribe(), usage()
 
 ### Community 48 - "zt-001 - Add-static-type-checking-gate-pyright-mypy-and-JSONSchema-contract-test-for-diarize.py-JSONL-output.md"
+Cohesion: 0.40
+Nodes (4): Acceptance Criteria, Definition of Done, Description, Implementation Notes
+
+### Community 51 - "properties"
+Cohesion: 0.08
+Nodes (26): ffmpeg, ffprobe, jq, uv, whisper_cli, yq, yt_dlp, additionalProperties (+18 more)
+
+### Community 52 - "properties"
+Cohesion: 0.10
+Nodes (21): degraded, ok, unhealthy, minLength, type, minLength, type, type (+13 more)
+
+### Community 53 - "properties"
+Cohesion: 0.10
+Nodes (21): integer, const, type, minimum, type, minLength, type, format (+13 more)
+
+### Community 54 - "items"
+Cohesion: 0.11
+Nodes (19): end, speaker, start, minimum, type, additionalProperties, properties, required (+11 more)
+
+### Community 55 - "diarization-sidecar.schema.json"
+Cohesion: 0.13
+Nodes (14): asr, audio_duration, engine, generated_at, model, num_speakers_hint, segments, additionalProperties (+6 more)
+
+### Community 56 - "doctor.schema.json"
+Cohesion: 0.13
+Nodes (14): binaries, default_profile, models_dir, profiles, schema_version, status, version, additionalProperties (+6 more)
+
+### Community 57 - "doctor.bash"
 Cohesion: 0.50
-Nodes (3): Acceptance Criteria, Definition of Done, Description
+Nodes (4): doctor.bash script, ztranscribe_doctor(), _ztranscribe_doctor_bin_path(), _ZTRANSCRIBE_DOCTOR_LOADED
 
 ## Knowledge Gaps
-- **240 isolated node(s):** `ai-summary.bash script`, `_ZTRANSCRIBE_AI_SUMMARY_LOADED`, `cli-help.bash script`, `model-store.bash script`, `runtime.bash script` (+235 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 285 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **337 isolated node(s):** `ai-summary.bash script`, `_ZTRANSCRIBE_AI_SUMMARY_LOADED`, `cli-help.bash script`, `doctor.bash script`, `_ZTRANSCRIBE_DOCTOR_LOADED` (+332 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 382 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **14 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `HTML Report Format` connect `HTML Report Format` to `improve-codebase-architecture/SKILL.md`?**
-  _High betweenness centrality (0.007) - this node is a cross-community bridge._
+- **Why does `properties` connect `properties` to `doctor.schema.json`, `properties`?**
+  _High betweenness centrality (0.016) - this node is a cross-community bridge._
+- **Why does `binaries` connect `properties` to `properties`?**
+  _High betweenness centrality (0.010) - this node is a cross-community bridge._
+- **Why does `additionalProperties` connect `properties` to `properties`?**
+  _High betweenness centrality (0.008) - this node is a cross-community bridge._
 - **What connects `ai-summary.bash script`, `_ZTRANSCRIBE_AI_SUMMARY_LOADED`, `cli-help.bash script` to the rest of the system?**
-  _240 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _337 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `During the session` be split into smaller, more focused modules?**
-  _Cohesion score 0.09090909090909091 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.05094130675526024 - nodes in this community are weakly interconnected._
 - **Should `setup-matt-pocock-skills/SKILL.md` be split into smaller, more focused modules?**
   _Cohesion score 0.06451612903225806 - nodes in this community are weakly interconnected._
 - **Should `Triage` be split into smaller, more focused modules?**
   _Cohesion score 0.06451612903225806 - nodes in this community are weakly interconnected._
-- **Should `What You Must Do When Invoked` be split into smaller, more focused modules?**
-  _Cohesion score 0.08 - nodes in this community are weakly interconnected._
-- **Should `tdd/SKILL.md` be split into smaller, more focused modules?**
-  _Cohesion score 0.08695652173913043 - nodes in this community are weakly interconnected._

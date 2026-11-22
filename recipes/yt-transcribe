@@ -33,8 +33,16 @@ source "${ZTRANSCRIBE_ROOT}/lib/ytdlp.bash"
 source "${ZTRANSCRIBE_ROOT}/lib/trace.bash"
 # shellcheck source=lib/ai-summary.bash
 source "${ZTRANSCRIBE_ROOT}/lib/ai-summary.bash"
+# shellcheck source=lib/doctor.bash
+source "${ZTRANSCRIBE_ROOT}/lib/doctor.bash"
 
 ztranscribe_prefer_ffmpeg_full
+
+if [[ "${1:-}" == "doctor" ]]; then
+  shift
+  ztranscribe_doctor "$@"
+  exit $?
+fi
 
 WHISPER_CTL="${ZTRANSCRIBE_ROOT}/bin/whisper-ctl"
 DIARIZE="${ZTRANSCRIBE_ROOT}/bin/diarize"
@@ -49,6 +57,7 @@ usage() {
   cat <<EOF
 Usage: ztranscribe <youtube_url> [options]
        ztranscribe --from-wav <wav> --output-base <base> [options]
+       ztranscribe doctor [--json]
 
 High-performance YouTube transcription pipeline. Downloads best audio,
 captures full metadata, and transcribes using whisper.cpp.
@@ -179,7 +188,7 @@ if [[ -n "$FROM_WAV" ]]; then
     "$WHISPER_BIN" \
       --model "$MODEL_PATH" --file "$FROM_WAV" \
       ${MAX_CONTEXT[@]+"${MAX_CONTEXT[@]}"} \
-      --max-len 60 \
+      --max-len 60 --split-on-word \
       --output-txt "$JSON_FLAG" \
       "${WIN_ARGS[@]+"${WIN_ARGS[@]}"}" "${PROMPT_ARGS[@]+"${PROMPT_ARGS[@]}"}" \
       --output-file "$OUTPUT_BASE" >&2
@@ -303,7 +312,7 @@ ztranscribe_trace_run "ztranscribe.whisper_inference" \
     --model "$MODEL_PATH" \
     --file "$CONVERTED_WAV" \
     ${MAX_CONTEXT[@]+"${MAX_CONTEXT[@]}"} \
-    --max-len 60 \
+    --max-len 60 --split-on-word \
     --threads "$WHISPER_THREADS" \
     --output-txt --output-vtt --output-srt --output-csv "$JSON_FLAG" \
     "${PROMPT_ARGS[@]+"${PROMPT_ARGS[@]}"}" \

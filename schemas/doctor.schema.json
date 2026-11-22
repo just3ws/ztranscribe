@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/just3ws/ztranscribe/schemas/doctor.schema.json",
+  "title": "ztranscribe Doctor Health & Capabilities",
+  "description": "Machine-readable health and capabilities payload emitted by `ztranscribe doctor --json`.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "status",
+    "version",
+    "models_dir",
+    "default_profile",
+    "binaries",
+    "profiles"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "ztranscribe.doctor.v1"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["ok", "degraded", "unhealthy"]
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "models_dir": {
+      "type": "string",
+      "minLength": 1
+    },
+    "default_profile": {
+      "type": "string",
+      "minLength": 1
+    },
+    "binaries": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["whisper_cli", "ffmpeg", "ffprobe", "yt_dlp", "uv", "yq", "jq"],
+      "properties": {
+        "whisper_cli": { "$ref": "#/$defs/binaryCheck" },
+        "ffmpeg": { "$ref": "#/$defs/binaryCheck" },
+        "ffprobe": { "$ref": "#/$defs/binaryCheck" },
+        "yt_dlp": { "$ref": "#/$defs/binaryCheck" },
+        "uv": { "$ref": "#/$defs/binaryCheck" },
+        "yq": { "$ref": "#/$defs/binaryCheck" },
+        "jq": { "$ref": "#/$defs/binaryCheck" }
+      }
+    },
+    "profiles": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["model_file", "path", "present", "size_gb"],
+        "properties": {
+          "model_file": { "type": "string", "minLength": 1 },
+          "path": { "type": "string", "minLength": 1 },
+          "present": { "type": "boolean" },
+          "size_gb": { "type": "number", "minimum": 0 }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "binaryCheck": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["present", "path"],
+      "properties": {
+        "present": { "type": "boolean" },
+        "path": { "type": ["string", "null"] }
+      }
+    }
+  }
+}
