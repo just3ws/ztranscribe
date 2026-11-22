@@ -146,8 +146,8 @@ jsonschema.Draft202012Validator(schema).validate(data)
   [ "$status" -eq 1 ]
   local payload="$output"
 
-  run jq -r '.schema_version + ":" + .status + ":" + (.profiles.standard.present | tostring)' <<< "$payload"
-  [ "$output" = "ztranscribe.doctor.v1:unhealthy:false" ]
+  run jq -r '.schema_version + ":" + .status + ":" + (.profiles.standard.present | tostring) + ":" + (.binaries.diarize.present | tostring)' <<< "$payload"
+  [ "$output" = "ztranscribe.doctor.v1:unhealthy:false:true" ]
 
   if command -v uv >/dev/null 2>&1; then
     run uv run --with jsonschema python3 -c '

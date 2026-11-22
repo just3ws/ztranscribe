@@ -38,7 +38,7 @@
     "binaries": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["whisper_cli", "ffmpeg", "ffprobe", "yt_dlp", "uv", "yq", "jq"],
+      "required": ["whisper_cli", "ffmpeg", "ffprobe", "yt_dlp", "uv", "yq", "jq", "diarize"],
       "properties": {
         "whisper_cli": { "$ref": "#/$defs/binaryCheck" },
         "ffmpeg": { "$ref": "#/$defs/binaryCheck" },
@@ -46,7 +46,8 @@
         "yt_dlp": { "$ref": "#/$defs/binaryCheck" },
         "uv": { "$ref": "#/$defs/binaryCheck" },
         "yq": { "$ref": "#/$defs/binaryCheck" },
-        "jq": { "$ref": "#/$defs/binaryCheck" }
+        "jq": { "$ref": "#/$defs/binaryCheck" },
+        "diarize": { "$ref": "#/$defs/binaryCheck" }
       }
     },
     "profiles": {

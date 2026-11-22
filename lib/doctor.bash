@@ -47,7 +47,7 @@ EOF
   local models_dir
   models_dir="$(ztranscribe_models_dir)"
 
-  local whisper_bin ffmpeg_bin ffprobe_bin ytdlp_bin uv_bin yq_bin jq_bin
+  local whisper_bin ffmpeg_bin ffprobe_bin ytdlp_bin uv_bin yq_bin jq_bin diarize_bin
   whisper_bin="$(_ztranscribe_doctor_bin_path whisper-cli)"
   ffmpeg_bin="$(_ztranscribe_doctor_bin_path ffmpeg)"
   ffprobe_bin="$(_ztranscribe_doctor_bin_path ffprobe)"
@@ -55,6 +55,10 @@ EOF
   uv_bin="$(_ztranscribe_doctor_bin_path uv)"
   yq_bin="$(_ztranscribe_doctor_bin_path yq)"
   jq_bin="$(_ztranscribe_doctor_bin_path jq)"
+  diarize_bin=""
+  if [[ -x "${ZTRANSCRIBE_ROOT}/bin/diarize" ]]; then
+    diarize_bin="${ZTRANSCRIBE_ROOT}/bin/diarize"
+  fi
 
   local models_yaml="${ZTRANSCRIBE_ROOT}/etc/ai-models.yaml"
   local default_profile="standard"
@@ -110,6 +114,7 @@ EOF
       --arg uv_bin "$uv_bin" \
       --arg yq_bin "$yq_bin" \
       --arg jq_bin "$jq_bin" \
+      --arg diarize_bin "$diarize_bin" \
       --argjson profiles "$profiles_json" \
       'def bin_obj($p): {present: ($p | length > 0), path: (if ($p | length > 0) then $p else null end)};
       {
@@ -125,7 +130,8 @@ EOF
           yt_dlp: bin_obj($ytdlp_bin),
           uv: bin_obj($uv_bin),
           yq: bin_obj($yq_bin),
-          jq: bin_obj($jq_bin)
+          jq: bin_obj($jq_bin),
+          diarize: bin_obj($diarize_bin)
         },
         profiles: $profiles
       }'
@@ -138,6 +144,7 @@ EOF
     printf '  ffprobe:         %s\n' "${ffprobe_bin:-MISSING}"
     printf '  yt-dlp:          %s\n' "${ytdlp_bin:-MISSING}"
     printf '  uv:              %s\n' "${uv_bin:-MISSING}"
+    printf '  diarize:         %s\n' "${diarize_bin:-MISSING}"
   fi
 
   [[ "$status" != "unhealthy" ]]
