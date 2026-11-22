@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/just3ws/ztranscribe/schemas/diarization-sidecar.schema.json",
+  "title": "ztranscribe Diarization Sidecar",
+  "description": "Acoustic speaker-turn sidecar emitted by bin/diarize --sidecar for downstream zdots and media-pipeline consumers.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "engine",
+    "model",
+    "asr",
+    "generated_at",
+    "audio_duration",
+    "num_speakers_hint",
+    "segments"
+  ],
+  "properties": {
+    "engine": {
+      "type": "string",
+      "minLength": 1
+    },
+    "model": {
+      "type": "string",
+      "minLength": 1
+    },
+    "asr": {
+      "type": "string",
+      "const": "whisper.cpp"
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "audio_duration": {
+      "type": "number",
+      "minimum": 0
+    },
+    "num_speakers_hint": {
+      "type": ["integer", "null"],
+      "minimum": 1
+    },
+    "segments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["start", "end", "speaker"],
+        "properties": {
+          "start": {
+            "type": "number",
+            "minimum": 0
+          },
+          "end": {
+            "type": "number",
+            "minimum": 0
+          },
+          "speaker": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}

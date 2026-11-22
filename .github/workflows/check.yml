@@ -30,7 +30,17 @@ jobs:
           if ! command -v shellcheck >/dev/null 2>&1; then
             brew install shellcheck
           fi
-          shellcheck -x bin/whisper-ctl recipes/yt-transcribe recipes/transcribe
+          shellcheck -x bin/whisper-ctl recipes/yt-transcribe recipes/transcribe lib/*.bash
+
+      - name: Check Python syntax & strict typing (bin/diarize)
+        shell: bash
+        run: |
+          set -euo pipefail
+          PYTHONDONTWRITEBYTECODE=1 python3 -m py_compile bin/diarize
+          if ! command -v uv >/dev/null 2>&1; then
+            brew install uv
+          fi
+          uvx mypy --strict --ignore-missing-imports bin/diarize
 
       - name: Lint manpages
         shell: bash

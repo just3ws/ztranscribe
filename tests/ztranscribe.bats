@@ -120,5 +120,20 @@ EOF
   [ "$output" = "SPEAKER_00" ]
   run jq -r '.transcription[0].speaker' "${tmpdir}/sample.speaker.json"
   [ "$output" = "SPEAKER_00" ]
+
+  run uv run --with jsonschema python3 -c '
+import json, sys, jsonschema
+schema = json.load(open(sys.argv[1]))
+data = json.load(open(sys.argv[2]))
+jsonschema.Draft202012Validator(schema).validate(data)
+' "$ZTRANSCRIBE_ROOT/schemas/diarization-sidecar.schema.json" "${tmpdir}/diarization.json"
+  [ "$status" -eq 0 ]
+
   rm -rf "$tmpdir"
+}
+
+@test "diarize passes strict mypy static type checking" {
+  command -v uvx >/dev/null 2>&1 || skip "uvx not installed"
+  run uvx mypy --strict --ignore-missing-imports "$ZTRANSCRIBE_ROOT/bin/diarize"
+  [ "$status" -eq 0 ]
 }
