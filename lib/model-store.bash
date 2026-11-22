@@ -99,7 +99,7 @@ zdots_model_verify() {
     _model_err "  expected: $expected"
     _model_err "  actual:   $actual"
     _model_err "The model file may be corrupt or tampered. Remove it and re-download."
-    _model_err "  rm \"$path\" && llama-ctl model-download"
+    _model_err "  rm \"$path\" && whisper-ctl model-download"
     return 1
   fi
 }
@@ -115,27 +115,4 @@ _model_hf_sha256() {
   curl -sI -m 20 "${auth[@]}" "$url" 2>/dev/null | tr -d '\r' \
     | awk 'tolower($1) == "x-linked-etag:" { gsub(/"/, "", $2); print $2; exit }' \
     | grep -E '^[0-9a-f]{64}$' || true
-}
-
-# zdots_model_prune <dir> <active_file> <glob_pattern>
-zdots_model_prune() {
-  local dir="$1"
-  local active="$2"
-  local pattern="${3:-*}"
-
-  if [[ ! -d "$dir" ]]; then
-    _model_log "no directory to prune: $dir"
-    return 0
-  fi
-
-  local pruned=0
-  while IFS= read -r -d '' f; do
-    local name; name=$(basename "$f")
-    [[ "$name" == "$active" ]] && continue
-    _model_log "removing $name"
-    rm -f "$f"
-    pruned=$((pruned + 1))
-  done < <(find "$dir" -maxdepth 1 -name "$pattern" -print0 2>/dev/null)
-
-  _model_log "pruned $pruned model(s) from $dir"
 }

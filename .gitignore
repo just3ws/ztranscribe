@@ -1,6 +1,8 @@
 .DS_Store
 *.swp
 *.tmp
+__pycache__/
+*.pyc
 
 # graphify transient cache and local interpreter paths
 graphify-out/cache/

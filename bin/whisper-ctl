@@ -7,12 +7,17 @@
 
 set -euo pipefail
 
-ZTRANSCRIBE_ROOT="${ZTRANSCRIBE_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
+_SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck source=lib/runtime.bash
+source "${ZTRANSCRIBE_ROOT:-${_SCRIPT_DIR}/..}/lib/runtime.bash"
+ZTRANSCRIBE_ROOT="${ZTRANSCRIBE_ROOT:-$(ztranscribe_resolve_root "${BASH_SOURCE[0]}")}"
 export ZTRANSCRIBE_ROOT
-META_LIB="$ZTRANSCRIBE_ROOT/lib/metadata.bash"
-# Source the model store
+unset _SCRIPT_DIR
+
+META_LIB="${ZTRANSCRIBE_ROOT}/lib/metadata.bash"
 # shellcheck source=lib/model-store.bash
 source "${ZTRANSCRIBE_ROOT}/lib/model-store.bash"
+# shellcheck source=lib/cli-help.bash
 source "${ZTRANSCRIBE_ROOT}/lib/cli-help.bash"
 
 # Resolve configuration via metadata service
@@ -22,7 +27,7 @@ fi
 
 PROFILE="${ZDOTS_WHISPER_PROFILE:-standard}"
 WHISPER_THREADS="${ZDOTS_WHISPER_THREADS:-8}"
-MODELS_DIR="${ZDOTS_WHISPER_MODELS_DIR:-${XDG_DATA_HOME:-$HOME/.local/share}/whisper-cpp/models}"
+MODELS_DIR="$(ztranscribe_models_dir)"
 MODEL_FILE="${ZDOTS_WHISPER_MODEL_FILE:-}"
 
 usage() {
@@ -38,15 +43,8 @@ Commands:
 EOF
 }
 
-_binary() {
-  local prefix="${HOMEBREW_PREFIX:-/opt/homebrew}"
-  if [[ -x "$prefix/bin/whisper-cli" ]]; then
-    echo "$prefix/bin/whisper-cli"
-  fi
-}
-
 cmd_install() {
-  if [[ -n "$(_binary)" ]]; then
+  if [[ -n "$(ztranscribe_whisper_bin)" ]]; then
     echo "whisper-ctl: whisper.cpp already installed."
   else
     echo "whisper-ctl: installing whisper.cpp..." >&2
@@ -59,7 +57,7 @@ cmd_download() {
   local repo="${ZDOTS_WHISPER_HF_REPO:-}"
   local file="${ZDOTS_WHISPER_MODEL_FILE:-}"
   local prefix="${ZDOTS_WHISPER_URL_PREFIX:-}"
-  
+
   if [[ -z "$repo" || -z "$file" ]]; then
     echo "whisper-ctl: error: no model configured for profile '$PROFILE'" >&2
     exit 1
@@ -75,23 +73,20 @@ cmd_transcribe() {
     exit 1
   fi
 
-  local bin; bin=$(_binary)
+  local bin; bin=$(ztranscribe_whisper_bin)
   if [[ -z "$bin" ]]; then
     echo "whisper-ctl: error: whisper-cli not found. Run 'whisper-ctl install'." >&2
     exit 1
   fi
 
-  local model_path="$MODELS_DIR/$MODEL_FILE"
+  local model_path="${MODELS_DIR}/${MODEL_FILE}"
   if [[ ! -f "$model_path" ]]; then
     echo "whisper-ctl: error: model file not found: $MODEL_FILE" >&2
     echo "             run 'whisper-ctl model-download'" >&2
     exit 1
   fi
 
-  if [[ ! "$WHISPER_THREADS" =~ ^[1-9][0-9]*$ ]]; then
-    echo "whisper-ctl: error: ZDOTS_WHISPER_THREADS must be a positive integer." >&2
-    exit 2
-  fi
+  ztranscribe_require_positive_int "$WHISPER_THREADS" "ZDOTS_WHISPER_THREADS" "whisper-ctl"
 
   # --max-context 0: don't condition on prior-text tokens. The default (-1) lets
   # large-v3-turbo feed its own output back in and spiral into a repetition loop;

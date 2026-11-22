@@ -4,22 +4,6 @@
   "graph": {},
   "nodes": [
     {
-      "id": "agents_skills_improve_codebase_architecture_skill",
-      "label": "improve-codebase-architecture/SKILL.md",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "During the session",
-      "file_type": "document",
-      "frontmatter": {
-        "name": "improve-codebase-architecture",
-        "description": "Find deepening opportunities in a codebase, informed by the domain language in CONTEXT.md and the decisions in docs/adr/. Use when the user wants to improve architecture, find refactoring opportunities, consolidate tightly-coupled modules, or make a codebase more testable and AI-navigable."
-      },
-      "node_kind": "page",
-      "norm_label": "improve-codebase-architecture/skill.md",
-      "source_file": ".agents/skills/improve-codebase-architecture/SKILL.md",
-      "source_location": "L1"
-    },
-    {
       "id": "agents_skills_grill_with_docs_skill",
       "label": "grill-with-docs/SKILL.md",
       "_origin": "ast",
@@ -286,174 +270,6 @@
       "norm_label": "update context.md inline",
       "source_file": ".agents/skills/grill-with-docs/SKILL.md",
       "source_location": "L82"
-    },
-    {
-      "id": "agents_skills_improve_codebase_architecture_deepening",
-      "label": "DEEPENING.md",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "During the session",
-      "file_type": "document",
-      "node_kind": "page",
-      "norm_label": "deepening.md",
-      "source_file": ".agents/skills/improve-codebase-architecture/DEEPENING.md",
-      "source_location": "L1"
-    },
-    {
-      "id": "agents_skills_improve_codebase_architecture_html_report",
-      "label": "HTML-REPORT.md",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "During the session",
-      "file_type": "document",
-      "node_kind": "page",
-      "norm_label": "html-report.md",
-      "source_file": ".agents/skills/improve-codebase-architecture/HTML-REPORT.md",
-      "source_location": "L1"
-    },
-    {
-      "id": "agents_skills_improve_codebase_architecture_interface_design",
-      "label": "INTERFACE-DESIGN.md",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "During the session",
-      "file_type": "document",
-      "node_kind": "page",
-      "norm_label": "interface-design.md",
-      "source_file": ".agents/skills/improve-codebase-architecture/INTERFACE-DESIGN.md",
-      "source_location": "L1"
-    },
-    {
-      "id": "agents_skills_improve_codebase_architecture_interface_design_1_frame_the_problem_space",
-      "label": "1. Frame the problem space",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "During the session",
-      "file_type": "document",
-      "node_kind": "heading",
-      "norm_label": "1. frame the problem space",
-      "source_file": ".agents/skills/improve-codebase-architecture/INTERFACE-DESIGN.md",
-      "source_location": "L9"
-    },
-    {
-      "id": "agents_skills_improve_codebase_architecture_interface_design_2_spawn_sub_agents",
-      "label": "2. Spawn sub-agents",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "During the session",
-      "file_type": "document",
-      "node_kind": "heading",
-      "norm_label": "2. spawn sub-agents",
-      "source_file": ".agents/skills/improve-codebase-architecture/INTERFACE-DESIGN.md",
-      "source_location": "L19"
-    },
-    {
-      "id": "agents_skills_improve_codebase_architecture_interface_design_3_present_and_compare",
-      "label": "3. Present and compare",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "During the session",
-      "file_type": "document",
-      "node_kind": "heading",
-      "norm_label": "3. present and compare",
-      "source_file": ".agents/skills/improve-codebase-architecture/INTERFACE-DESIGN.md",
-      "source_location": "L40"
-    },
-    {
-      "id": "agents_skills_improve_codebase_architecture_interface_design_interface_design",
-      "label": "Interface Design",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "During the session",
-      "file_type": "document",
-      "node_kind": "heading",
-      "norm_label": "interface design",
-      "source_file": ".agents/skills/improve-codebase-architecture/INTERFACE-DESIGN.md",
-      "source_location": "L1"
-    },
-    {
-      "id": "agents_skills_improve_codebase_architecture_interface_design_process",
-      "label": "Process",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "During the session",
-      "file_type": "document",
-      "node_kind": "heading",
-      "norm_label": "process",
-      "source_file": ".agents/skills/improve-codebase-architecture/INTERFACE-DESIGN.md",
-      "source_location": "L7"
-    },
-    {
-      "id": "agents_skills_improve_codebase_architecture_language",
-      "label": "LANGUAGE.md",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "During the session",
-      "file_type": "document",
-      "node_kind": "page",
-      "norm_label": "language.md",
-      "source_file": ".agents/skills/improve-codebase-architecture/LANGUAGE.md",
-      "source_location": "L1"
-    },
-    {
-      "id": "agents_skills_improve_codebase_architecture_language_language",
-      "label": "Language",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "During the session",
-      "file_type": "document",
-      "node_kind": "heading",
-      "norm_label": "language",
-      "source_file": ".agents/skills/improve-codebase-architecture/LANGUAGE.md",
-      "source_location": "L1"
-    },
-    {
-      "id": "agents_skills_improve_codebase_architecture_language_principles",
-      "label": "Principles",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "During the session",
-      "file_type": "document",
-      "node_kind": "heading",
-      "norm_label": "principles",
-      "source_file": ".agents/skills/improve-codebase-architecture/LANGUAGE.md",
-      "source_location": "L34"
-    },
-    {
-      "id": "agents_skills_improve_codebase_architecture_language_rejected_framings",
-      "label": "Rejected framings",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "During the session",
-      "file_type": "document",
-      "node_kind": "heading",
-      "norm_label": "rejected framings",
-      "source_file": ".agents/skills/improve-codebase-architecture/LANGUAGE.md",
-      "source_location": "L49"
-    },
-    {
-      "id": "agents_skills_improve_codebase_architecture_language_relationships",
-      "label": "Relationships",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "During the session",
-      "file_type": "document",
-      "node_kind": "heading",
-      "norm_label": "relationships",
-      "source_file": ".agents/skills/improve-codebase-architecture/LANGUAGE.md",
-      "source_location": "L41"
-    },
-    {
-      "id": "agents_skills_improve_codebase_architecture_language_terms",
-      "label": "Terms",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "During the session",
-      "file_type": "document",
-      "node_kind": "heading",
-      "norm_label": "terms",
-      "source_file": ".agents/skills/improve-codebase-architecture/LANGUAGE.md",
-      "source_location": "L5"
     },
     {
       "id": "agents_skills_setup_matt_pocock_skills_skill",
@@ -1246,7 +1062,7 @@
       },
       "norm_label": "zdots_meta_dump()",
       "source_file": "lib/metadata.bash",
-      "source_location": "L124"
+      "source_location": "L119"
     },
     {
       "id": "lib_metadata_zdots_meta_env",
@@ -1261,7 +1077,7 @@
       },
       "norm_label": "zdots_meta_env()",
       "source_file": "lib/metadata.bash",
-      "source_location": "L136"
+      "source_location": "L124"
     },
     {
       "id": "lib_metadata_zdots_meta_get_file",
@@ -1291,7 +1107,7 @@
       },
       "norm_label": "_zdots_meta_resolve_profile()",
       "source_file": "lib/metadata.bash",
-      "source_location": "L54"
+      "source_location": "L53"
     },
     {
       "id": "lib_metadata_zdots_meta_resolve_yaml",
@@ -1306,7 +1122,7 @@
       },
       "norm_label": "zdots_meta_resolve_yaml()",
       "source_file": "lib/metadata.bash",
-      "source_location": "L79"
+      "source_location": "L78"
     },
     {
       "id": "agents_skills_graphify_references_exports",
@@ -1698,7 +1514,7 @@
       },
       "norm_label": "resolve_model()",
       "source_file": "recipes/yt-transcribe",
-      "source_location": "L161"
+      "source_location": "L137"
     },
     {
       "id": "recipes_yt_transcribe_usage",
@@ -1713,7 +1529,7 @@
       },
       "norm_label": "usage()",
       "source_file": "recipes/yt-transcribe",
-      "source_location": "L55"
+      "source_location": "L48"
     },
     {
       "id": "recipes_yt_transcribe_zdots_service_name",
@@ -1728,7 +1544,7 @@
       },
       "norm_label": "zdots_service_name",
       "source_file": "recipes/yt-transcribe",
-      "source_location": "L48"
+      "source_location": "L42"
     },
     {
       "id": "users_mike_github_com_just3ws_ztranscribe_bin_ztranscribe_resolve_model",
@@ -1743,7 +1559,7 @@
       },
       "norm_label": "resolve_model()",
       "source_file": "bin/ztranscribe",
-      "source_location": "L161"
+      "source_location": "L137"
     },
     {
       "id": "users_mike_github_com_just3ws_ztranscribe_bin_ztranscribe_usage",
@@ -1758,7 +1574,7 @@
       },
       "norm_label": "usage()",
       "source_file": "bin/ztranscribe",
-      "source_location": "L55"
+      "source_location": "L48"
     },
     {
       "id": "users_mike_github_com_just3ws_ztranscribe_bin_ztranscribe_zdots_service_name",
@@ -1773,14 +1589,42 @@
       },
       "norm_label": "zdots_service_name",
       "source_file": "bin/ztranscribe",
-      "source_location": "L48"
+      "source_location": "L42"
+    },
+    {
+      "id": "agents_skills_improve_codebase_architecture_skill",
+      "label": "improve-codebase-architecture/SKILL.md",
+      "_origin": "ast",
+      "community": 17,
+      "community_name": "improve-codebase-architecture/SKILL.md",
+      "file_type": "document",
+      "frontmatter": {
+        "name": "improve-codebase-architecture",
+        "description": "Find deepening opportunities in a codebase, informed by the domain language in CONTEXT.md and the decisions in docs/adr/. Use when the user wants to improve architecture, find refactoring opportunities, consolidate tightly-coupled modules, or make a codebase more testable and AI-navigable."
+      },
+      "node_kind": "page",
+      "norm_label": "improve-codebase-architecture/skill.md",
+      "source_file": ".agents/skills/improve-codebase-architecture/SKILL.md",
+      "source_location": "L1"
+    },
+    {
+      "id": "agents_skills_improve_codebase_architecture_deepening",
+      "label": "DEEPENING.md",
+      "_origin": "ast",
+      "community": 17,
+      "community_name": "improve-codebase-architecture/SKILL.md",
+      "file_type": "document",
+      "node_kind": "page",
+      "norm_label": "deepening.md",
+      "source_file": ".agents/skills/improve-codebase-architecture/DEEPENING.md",
+      "source_location": "L1"
     },
     {
       "id": "agents_skills_improve_codebase_architecture_deepening_1_in_process",
       "label": "1. In-process",
       "_origin": "ast",
       "community": 17,
-      "community_name": "Dependency categories",
+      "community_name": "improve-codebase-architecture/SKILL.md",
       "file_type": "document",
       "node_kind": "heading",
       "norm_label": "1. in-process",
@@ -1792,7 +1636,7 @@
       "label": "2. Local-substitutable",
       "_origin": "ast",
       "community": 17,
-      "community_name": "Dependency categories",
+      "community_name": "improve-codebase-architecture/SKILL.md",
       "file_type": "document",
       "node_kind": "heading",
       "norm_label": "2. local-substitutable",
@@ -1804,7 +1648,7 @@
       "label": "3. Remote but owned (Ports & Adapters)",
       "_origin": "ast",
       "community": 17,
-      "community_name": "Dependency categories",
+      "community_name": "improve-codebase-architecture/SKILL.md",
       "file_type": "document",
       "node_kind": "heading",
       "norm_label": "3. remote but owned (ports & adapters)",
@@ -1816,7 +1660,7 @@
       "label": "4. True external (Mock)",
       "_origin": "ast",
       "community": 17,
-      "community_name": "Dependency categories",
+      "community_name": "improve-codebase-architecture/SKILL.md",
       "file_type": "document",
       "node_kind": "heading",
       "norm_label": "4. true external (mock)",
@@ -1828,7 +1672,7 @@
       "label": "Deepening",
       "_origin": "ast",
       "community": 17,
-      "community_name": "Dependency categories",
+      "community_name": "improve-codebase-architecture/SKILL.md",
       "file_type": "document",
       "node_kind": "heading",
       "norm_label": "deepening",
@@ -1840,7 +1684,7 @@
       "label": "Dependency categories",
       "_origin": "ast",
       "community": 17,
-      "community_name": "Dependency categories",
+      "community_name": "improve-codebase-architecture/SKILL.md",
       "file_type": "document",
       "node_kind": "heading",
       "norm_label": "dependency categories",
@@ -1852,7 +1696,7 @@
       "label": "Seam discipline",
       "_origin": "ast",
       "community": 17,
-      "community_name": "Dependency categories",
+      "community_name": "improve-codebase-architecture/SKILL.md",
       "file_type": "document",
       "node_kind": "heading",
       "norm_label": "seam discipline",
@@ -1864,12 +1708,240 @@
       "label": "Testing strategy: replace, don't layer",
       "_origin": "ast",
       "community": 17,
-      "community_name": "Dependency categories",
+      "community_name": "improve-codebase-architecture/SKILL.md",
       "file_type": "document",
       "node_kind": "heading",
       "norm_label": "testing strategy: replace, don't layer",
       "source_file": ".agents/skills/improve-codebase-architecture/DEEPENING.md",
       "source_location": "L32"
+    },
+    {
+      "id": "agents_skills_improve_codebase_architecture_html_report",
+      "label": "HTML-REPORT.md",
+      "_origin": "ast",
+      "community": 17,
+      "community_name": "improve-codebase-architecture/SKILL.md",
+      "file_type": "document",
+      "node_kind": "page",
+      "norm_label": "html-report.md",
+      "source_file": ".agents/skills/improve-codebase-architecture/HTML-REPORT.md",
+      "source_location": "L1"
+    },
+    {
+      "id": "agents_skills_improve_codebase_architecture_interface_design",
+      "label": "INTERFACE-DESIGN.md",
+      "_origin": "ast",
+      "community": 17,
+      "community_name": "improve-codebase-architecture/SKILL.md",
+      "file_type": "document",
+      "node_kind": "page",
+      "norm_label": "interface-design.md",
+      "source_file": ".agents/skills/improve-codebase-architecture/INTERFACE-DESIGN.md",
+      "source_location": "L1"
+    },
+    {
+      "id": "agents_skills_improve_codebase_architecture_interface_design_1_frame_the_problem_space",
+      "label": "1. Frame the problem space",
+      "_origin": "ast",
+      "community": 17,
+      "community_name": "improve-codebase-architecture/SKILL.md",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "1. frame the problem space",
+      "source_file": ".agents/skills/improve-codebase-architecture/INTERFACE-DESIGN.md",
+      "source_location": "L9"
+    },
+    {
+      "id": "agents_skills_improve_codebase_architecture_interface_design_2_spawn_sub_agents",
+      "label": "2. Spawn sub-agents",
+      "_origin": "ast",
+      "community": 17,
+      "community_name": "improve-codebase-architecture/SKILL.md",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "2. spawn sub-agents",
+      "source_file": ".agents/skills/improve-codebase-architecture/INTERFACE-DESIGN.md",
+      "source_location": "L19"
+    },
+    {
+      "id": "agents_skills_improve_codebase_architecture_interface_design_3_present_and_compare",
+      "label": "3. Present and compare",
+      "_origin": "ast",
+      "community": 17,
+      "community_name": "improve-codebase-architecture/SKILL.md",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "3. present and compare",
+      "source_file": ".agents/skills/improve-codebase-architecture/INTERFACE-DESIGN.md",
+      "source_location": "L40"
+    },
+    {
+      "id": "agents_skills_improve_codebase_architecture_interface_design_interface_design",
+      "label": "Interface Design",
+      "_origin": "ast",
+      "community": 17,
+      "community_name": "improve-codebase-architecture/SKILL.md",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "interface design",
+      "source_file": ".agents/skills/improve-codebase-architecture/INTERFACE-DESIGN.md",
+      "source_location": "L1"
+    },
+    {
+      "id": "agents_skills_improve_codebase_architecture_interface_design_process",
+      "label": "Process",
+      "_origin": "ast",
+      "community": 17,
+      "community_name": "improve-codebase-architecture/SKILL.md",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "process",
+      "source_file": ".agents/skills/improve-codebase-architecture/INTERFACE-DESIGN.md",
+      "source_location": "L7"
+    },
+    {
+      "id": "agents_skills_improve_codebase_architecture_language",
+      "label": "LANGUAGE.md",
+      "_origin": "ast",
+      "community": 17,
+      "community_name": "improve-codebase-architecture/SKILL.md",
+      "file_type": "document",
+      "node_kind": "page",
+      "norm_label": "language.md",
+      "source_file": ".agents/skills/improve-codebase-architecture/LANGUAGE.md",
+      "source_location": "L1"
+    },
+    {
+      "id": "agents_skills_improve_codebase_architecture_language_language",
+      "label": "Language",
+      "_origin": "ast",
+      "community": 17,
+      "community_name": "improve-codebase-architecture/SKILL.md",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "language",
+      "source_file": ".agents/skills/improve-codebase-architecture/LANGUAGE.md",
+      "source_location": "L1"
+    },
+    {
+      "id": "agents_skills_improve_codebase_architecture_language_principles",
+      "label": "Principles",
+      "_origin": "ast",
+      "community": 17,
+      "community_name": "improve-codebase-architecture/SKILL.md",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "principles",
+      "source_file": ".agents/skills/improve-codebase-architecture/LANGUAGE.md",
+      "source_location": "L34"
+    },
+    {
+      "id": "agents_skills_improve_codebase_architecture_language_rejected_framings",
+      "label": "Rejected framings",
+      "_origin": "ast",
+      "community": 17,
+      "community_name": "improve-codebase-architecture/SKILL.md",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "rejected framings",
+      "source_file": ".agents/skills/improve-codebase-architecture/LANGUAGE.md",
+      "source_location": "L49"
+    },
+    {
+      "id": "agents_skills_improve_codebase_architecture_language_relationships",
+      "label": "Relationships",
+      "_origin": "ast",
+      "community": 17,
+      "community_name": "improve-codebase-architecture/SKILL.md",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "relationships",
+      "source_file": ".agents/skills/improve-codebase-architecture/LANGUAGE.md",
+      "source_location": "L41"
+    },
+    {
+      "id": "agents_skills_improve_codebase_architecture_language_terms",
+      "label": "Terms",
+      "_origin": "ast",
+      "community": 17,
+      "community_name": "improve-codebase-architecture/SKILL.md",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "terms",
+      "source_file": ".agents/skills/improve-codebase-architecture/LANGUAGE.md",
+      "source_location": "L5"
+    },
+    {
+      "id": "agents_skills_improve_codebase_architecture_skill_1_explore",
+      "label": "1. Explore",
+      "_origin": "ast",
+      "community": 17,
+      "community_name": "improve-codebase-architecture/SKILL.md",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "1. explore",
+      "source_file": ".agents/skills/improve-codebase-architecture/SKILL.md",
+      "source_location": "L33"
+    },
+    {
+      "id": "agents_skills_improve_codebase_architecture_skill_2_present_candidates_as_an_html_report",
+      "label": "2. Present candidates as an HTML report",
+      "_origin": "ast",
+      "community": 17,
+      "community_name": "improve-codebase-architecture/SKILL.md",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "2. present candidates as an html report",
+      "source_file": ".agents/skills/improve-codebase-architecture/SKILL.md",
+      "source_location": "L47"
+    },
+    {
+      "id": "agents_skills_improve_codebase_architecture_skill_3_grilling_loop",
+      "label": "3. Grilling loop",
+      "_origin": "ast",
+      "community": 17,
+      "community_name": "improve-codebase-architecture/SKILL.md",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "3. grilling loop",
+      "source_file": ".agents/skills/improve-codebase-architecture/SKILL.md",
+      "source_location": "L72"
+    },
+    {
+      "id": "agents_skills_improve_codebase_architecture_skill_glossary",
+      "label": "Glossary",
+      "_origin": "ast",
+      "community": 17,
+      "community_name": "improve-codebase-architecture/SKILL.md",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "glossary",
+      "source_file": ".agents/skills/improve-codebase-architecture/SKILL.md",
+      "source_location": "L10"
+    },
+    {
+      "id": "agents_skills_improve_codebase_architecture_skill_improve_codebase_architecture",
+      "label": "Improve Codebase Architecture",
+      "_origin": "ast",
+      "community": 17,
+      "community_name": "improve-codebase-architecture/SKILL.md",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "improve codebase architecture",
+      "source_file": ".agents/skills/improve-codebase-architecture/SKILL.md",
+      "source_location": "L6"
+    },
+    {
+      "id": "agents_skills_improve_codebase_architecture_skill_process",
+      "label": "Process",
+      "_origin": "ast",
+      "community": 17,
+      "community_name": "improve-codebase-architecture/SKILL.md",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "process",
+      "source_file": ".agents/skills/improve-codebase-architecture/SKILL.md",
+      "source_location": "L31"
     },
     {
       "id": "agents_skills_system_cartography_skill",
@@ -3642,7 +3714,7 @@
       },
       "norm_label": "usage()",
       "source_file": "recipes/transcribe",
-      "source_location": "L25"
+      "source_location": "L30"
     },
     {
       "id": "agents_skills_graphify_references_extraction_spec",
@@ -4383,6 +4455,216 @@
       "source_location": "L1"
     },
     {
+      "id": "lib_trace",
+      "label": "trace.bash",
+      "_origin": "ast",
+      "community": 45,
+      "community_name": "trace.bash",
+      "file_type": "code",
+      "metadata": {
+        "language": "bash",
+        "kind": "file"
+      },
+      "norm_label": "trace.bash",
+      "source_file": "lib/trace.bash",
+      "source_location": "L1"
+    },
+    {
+      "id": "lib_trace_bash__entry",
+      "label": "trace.bash script",
+      "_origin": "ast",
+      "community": 45,
+      "community_name": "trace.bash",
+      "file_type": "code",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_entrypoint"
+      },
+      "norm_label": "trace.bash script",
+      "source_file": "lib/trace.bash",
+      "source_location": "L1"
+    },
+    {
+      "id": "lib_trace_ztranscribe_trace_active",
+      "label": "ztranscribe_trace_active()",
+      "_origin": "ast",
+      "community": 45,
+      "community_name": "trace.bash",
+      "file_type": "code",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_function"
+      },
+      "norm_label": "ztranscribe_trace_active()",
+      "source_file": "lib/trace.bash",
+      "source_location": "L20"
+    },
+    {
+      "id": "lib_trace_ztranscribe_trace_emit_span",
+      "label": "ztranscribe_trace_emit_span()",
+      "_origin": "ast",
+      "community": 45,
+      "community_name": "trace.bash",
+      "file_type": "code",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_function"
+      },
+      "norm_label": "ztranscribe_trace_emit_span()",
+      "source_file": "lib/trace.bash",
+      "source_location": "L42"
+    },
+    {
+      "id": "lib_trace_ztranscribe_trace_loaded",
+      "label": "_ZTRANSCRIBE_TRACE_LOADED",
+      "_origin": "ast",
+      "community": 45,
+      "community_name": "trace.bash",
+      "file_type": "code",
+      "metadata": {
+        "language": "bash",
+        "kind": "code"
+      },
+      "norm_label": "_ztranscribe_trace_loaded",
+      "source_file": "lib/trace.bash",
+      "source_location": "L15"
+    },
+    {
+      "id": "lib_trace_ztranscribe_trace_new_span_id",
+      "label": "ztranscribe_trace_new_span_id()",
+      "_origin": "ast",
+      "community": 45,
+      "community_name": "trace.bash",
+      "file_type": "code",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_function"
+      },
+      "norm_label": "ztranscribe_trace_new_span_id()",
+      "source_file": "lib/trace.bash",
+      "source_location": "L32"
+    },
+    {
+      "id": "lib_trace_ztranscribe_trace_now_ns",
+      "label": "ztranscribe_trace_now_ns()",
+      "_origin": "ast",
+      "community": 45,
+      "community_name": "trace.bash",
+      "file_type": "code",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_function"
+      },
+      "norm_label": "ztranscribe_trace_now_ns()",
+      "source_file": "lib/trace.bash",
+      "source_location": "L27"
+    },
+    {
+      "id": "lib_trace_ztranscribe_trace_run",
+      "label": "ztranscribe_trace_run()",
+      "_origin": "ast",
+      "community": 45,
+      "community_name": "trace.bash",
+      "file_type": "code",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_function"
+      },
+      "norm_label": "ztranscribe_trace_run()",
+      "source_file": "lib/trace.bash",
+      "source_location": "L101"
+    },
+    {
+      "id": "bin_whisper_ctl",
+      "label": "whisper-ctl",
+      "_origin": "ast",
+      "community": 46,
+      "community_name": "whisper-ctl",
+      "file_type": "code",
+      "metadata": {
+        "language": "bash",
+        "kind": "file"
+      },
+      "norm_label": "whisper-ctl",
+      "source_file": "bin/whisper-ctl",
+      "source_location": "L1"
+    },
+    {
+      "id": "bin_whisper_ctl__entry",
+      "label": "whisper-ctl script",
+      "_origin": "ast",
+      "community": 46,
+      "community_name": "whisper-ctl",
+      "file_type": "code",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_entrypoint"
+      },
+      "norm_label": "whisper-ctl script",
+      "source_file": "bin/whisper-ctl",
+      "source_location": "L1"
+    },
+    {
+      "id": "bin_whisper_ctl_cmd_download",
+      "label": "cmd_download()",
+      "_origin": "ast",
+      "community": 46,
+      "community_name": "whisper-ctl",
+      "file_type": "code",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_function"
+      },
+      "norm_label": "cmd_download()",
+      "source_file": "bin/whisper-ctl",
+      "source_location": "L56"
+    },
+    {
+      "id": "bin_whisper_ctl_cmd_install",
+      "label": "cmd_install()",
+      "_origin": "ast",
+      "community": 46,
+      "community_name": "whisper-ctl",
+      "file_type": "code",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_function"
+      },
+      "norm_label": "cmd_install()",
+      "source_file": "bin/whisper-ctl",
+      "source_location": "L46"
+    },
+    {
+      "id": "bin_whisper_ctl_cmd_transcribe",
+      "label": "cmd_transcribe()",
+      "_origin": "ast",
+      "community": 46,
+      "community_name": "whisper-ctl",
+      "file_type": "code",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_function"
+      },
+      "norm_label": "cmd_transcribe()",
+      "source_file": "bin/whisper-ctl",
+      "source_location": "L69"
+    },
+    {
+      "id": "bin_whisper_ctl_usage",
+      "label": "usage()",
+      "_origin": "ast",
+      "community": 46,
+      "community_name": "whisper-ctl",
+      "file_type": "code",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_function"
+      },
+      "norm_label": "usage()",
+      "source_file": "bin/whisper-ctl",
+      "source_location": "L33"
+    },
+    {
       "id": "groma_systems_ztranscribe_system",
       "label": "system.md",
       "_origin": "ast",
@@ -4459,176 +4741,86 @@
       "source_location": "L17"
     },
     {
-      "id": "bin_whisper_ctl",
-      "label": "whisper-ctl",
+      "id": "lib_ai_summary",
+      "label": "ai-summary.bash",
       "_origin": "ast",
-      "community": 5,
-      "community_name": "whisper-ctl",
+      "community": 49,
+      "community_name": "ai-summary.bash",
       "file_type": "code",
       "metadata": {
         "language": "bash",
         "kind": "file"
       },
-      "norm_label": "whisper-ctl",
-      "source_file": "bin/whisper-ctl",
+      "norm_label": "ai-summary.bash",
+      "source_file": "lib/ai-summary.bash",
       "source_location": "L1"
     },
     {
-      "id": "bin_whisper_ctl__entry",
-      "label": "whisper-ctl script",
+      "id": "lib_ai_summary_bash__entry",
+      "label": "ai-summary.bash script",
       "_origin": "ast",
-      "community": 5,
-      "community_name": "whisper-ctl",
+      "community": 49,
+      "community_name": "ai-summary.bash",
       "file_type": "code",
       "metadata": {
         "language": "bash",
         "kind": "bash_entrypoint"
       },
-      "norm_label": "whisper-ctl script",
-      "source_file": "bin/whisper-ctl",
+      "norm_label": "ai-summary.bash script",
+      "source_file": "lib/ai-summary.bash",
       "source_location": "L1"
     },
     {
-      "id": "bin_whisper_ctl_binary",
-      "label": "_binary()",
+      "id": "lib_ai_summary_ztranscribe_ai_prepare",
+      "label": "ztranscribe_ai_prepare()",
       "_origin": "ast",
-      "community": 5,
-      "community_name": "whisper-ctl",
+      "community": 49,
+      "community_name": "ai-summary.bash",
       "file_type": "code",
       "metadata": {
         "language": "bash",
         "kind": "bash_function"
       },
-      "norm_label": "_binary()",
-      "source_file": "bin/whisper-ctl",
-      "source_location": "L41"
+      "norm_label": "ztranscribe_ai_prepare()",
+      "source_file": "lib/ai-summary.bash",
+      "source_location": "L21"
     },
     {
-      "id": "bin_whisper_ctl_cmd_download",
-      "label": "cmd_download()",
+      "id": "lib_ai_summary_ztranscribe_ai_summarize",
+      "label": "ztranscribe_ai_summarize()",
       "_origin": "ast",
-      "community": 5,
-      "community_name": "whisper-ctl",
+      "community": 49,
+      "community_name": "ai-summary.bash",
       "file_type": "code",
       "metadata": {
         "language": "bash",
         "kind": "bash_function"
       },
-      "norm_label": "cmd_download()",
-      "source_file": "bin/whisper-ctl",
-      "source_location": "L58"
+      "norm_label": "ztranscribe_ai_summarize()",
+      "source_file": "lib/ai-summary.bash",
+      "source_location": "L72"
     },
     {
-      "id": "bin_whisper_ctl_cmd_install",
-      "label": "cmd_install()",
+      "id": "lib_ai_summary_ztranscribe_ai_summary_loaded",
+      "label": "_ZTRANSCRIBE_AI_SUMMARY_LOADED",
       "_origin": "ast",
-      "community": 5,
-      "community_name": "whisper-ctl",
+      "community": 49,
+      "community_name": "ai-summary.bash",
       "file_type": "code",
       "metadata": {
         "language": "bash",
-        "kind": "bash_function"
+        "kind": "code"
       },
-      "norm_label": "cmd_install()",
-      "source_file": "bin/whisper-ctl",
-      "source_location": "L48"
-    },
-    {
-      "id": "bin_whisper_ctl_cmd_transcribe",
-      "label": "cmd_transcribe()",
-      "_origin": "ast",
-      "community": 5,
-      "community_name": "whisper-ctl",
-      "file_type": "code",
-      "metadata": {
-        "language": "bash",
-        "kind": "bash_function"
-      },
-      "norm_label": "cmd_transcribe()",
-      "source_file": "bin/whisper-ctl",
-      "source_location": "L71"
-    },
-    {
-      "id": "bin_whisper_ctl_usage",
-      "label": "usage()",
-      "_origin": "ast",
-      "community": 5,
-      "community_name": "whisper-ctl",
-      "file_type": "code",
-      "metadata": {
-        "language": "bash",
-        "kind": "bash_function"
-      },
-      "norm_label": "usage()",
-      "source_file": "bin/whisper-ctl",
-      "source_location": "L28"
-    },
-    {
-      "id": "lib_cli_help",
-      "label": "cli-help.bash",
-      "_origin": "ast",
-      "community": 5,
-      "community_name": "whisper-ctl",
-      "file_type": "code",
-      "metadata": {
-        "language": "bash",
-        "kind": "file"
-      },
-      "norm_label": "cli-help.bash",
-      "source_file": "lib/cli-help.bash",
-      "source_location": "L1"
-    },
-    {
-      "id": "lib_cli_help_bash__entry",
-      "label": "cli-help.bash script",
-      "_origin": "ast",
-      "community": 5,
-      "community_name": "whisper-ctl",
-      "file_type": "code",
-      "metadata": {
-        "language": "bash",
-        "kind": "bash_entrypoint"
-      },
-      "norm_label": "cli-help.bash script",
-      "source_file": "lib/cli-help.bash",
-      "source_location": "L1"
-    },
-    {
-      "id": "lib_cli_help_zdots_cli_wants_help",
-      "label": "zdots_cli_wants_help()",
-      "_origin": "ast",
-      "community": 5,
-      "community_name": "whisper-ctl",
-      "file_type": "code",
-      "metadata": {
-        "language": "bash",
-        "kind": "bash_function"
-      },
-      "norm_label": "zdots_cli_wants_help()",
-      "source_file": "lib/cli-help.bash",
-      "source_location": "L22"
-    },
-    {
-      "id": "lib_cli_help_zdots_cli_wants_help_strict",
-      "label": "zdots_cli_wants_help_strict()",
-      "_origin": "ast",
-      "community": 5,
-      "community_name": "whisper-ctl",
-      "file_type": "code",
-      "metadata": {
-        "language": "bash",
-        "kind": "bash_function"
-      },
-      "norm_label": "zdots_cli_wants_help_strict()",
-      "source_file": "lib/cli-help.bash",
-      "source_location": "L35"
+      "norm_label": "_ztranscribe_ai_summary_loaded",
+      "source_file": "lib/ai-summary.bash",
+      "source_location": "L9"
     },
     {
       "id": "lib_model_store",
       "label": "model-store.bash",
       "_origin": "ast",
       "community": 5,
-      "community_name": "whisper-ctl",
+      "community_name": "model-store.bash",
       "file_type": "code",
       "metadata": {
         "language": "bash",
@@ -4643,7 +4835,7 @@
       "label": "model-store.bash script",
       "_origin": "ast",
       "community": 5,
-      "community_name": "whisper-ctl",
+      "community_name": "model-store.bash",
       "file_type": "code",
       "metadata": {
         "language": "bash",
@@ -4658,7 +4850,7 @@
       "label": "_model_err()",
       "_origin": "ast",
       "community": 5,
-      "community_name": "whisper-ctl",
+      "community_name": "model-store.bash",
       "file_type": "code",
       "metadata": {
         "language": "bash",
@@ -4673,7 +4865,7 @@
       "label": "_model_hf_sha256()",
       "_origin": "ast",
       "community": 5,
-      "community_name": "whisper-ctl",
+      "community_name": "model-store.bash",
       "file_type": "code",
       "metadata": {
         "language": "bash",
@@ -4688,7 +4880,7 @@
       "label": "_model_log()",
       "_origin": "ast",
       "community": 5,
-      "community_name": "whisper-ctl",
+      "community_name": "model-store.bash",
       "file_type": "code",
       "metadata": {
         "language": "bash",
@@ -4703,7 +4895,7 @@
       "label": "zdots_model_download()",
       "_origin": "ast",
       "community": 5,
-      "community_name": "whisper-ctl",
+      "community_name": "model-store.bash",
       "file_type": "code",
       "metadata": {
         "language": "bash",
@@ -4714,26 +4906,11 @@
       "source_location": "L12"
     },
     {
-      "id": "lib_model_store_zdots_model_prune",
-      "label": "zdots_model_prune()",
-      "_origin": "ast",
-      "community": 5,
-      "community_name": "whisper-ctl",
-      "file_type": "code",
-      "metadata": {
-        "language": "bash",
-        "kind": "bash_function"
-      },
-      "norm_label": "zdots_model_prune()",
-      "source_file": "lib/model-store.bash",
-      "source_location": "L121"
-    },
-    {
       "id": "lib_model_store_zdots_model_verify",
       "label": "zdots_model_verify()",
       "_origin": "ast",
       "community": 5,
-      "community_name": "whisper-ctl",
+      "community_name": "model-store.bash",
       "file_type": "code",
       "metadata": {
         "language": "bash",
@@ -4742,6 +4919,66 @@
       "norm_label": "zdots_model_verify()",
       "source_file": "lib/model-store.bash",
       "source_location": "L57"
+    },
+    {
+      "id": "lib_cli_help",
+      "label": "cli-help.bash",
+      "_origin": "ast",
+      "community": 50,
+      "community_name": "cli-help.bash",
+      "file_type": "code",
+      "metadata": {
+        "language": "bash",
+        "kind": "file"
+      },
+      "norm_label": "cli-help.bash",
+      "source_file": "lib/cli-help.bash",
+      "source_location": "L1"
+    },
+    {
+      "id": "lib_cli_help_bash__entry",
+      "label": "cli-help.bash script",
+      "_origin": "ast",
+      "community": 50,
+      "community_name": "cli-help.bash",
+      "file_type": "code",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_entrypoint"
+      },
+      "norm_label": "cli-help.bash script",
+      "source_file": "lib/cli-help.bash",
+      "source_location": "L1"
+    },
+    {
+      "id": "lib_cli_help_zdots_cli_wants_help",
+      "label": "zdots_cli_wants_help()",
+      "_origin": "ast",
+      "community": 50,
+      "community_name": "cli-help.bash",
+      "file_type": "code",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_function"
+      },
+      "norm_label": "zdots_cli_wants_help()",
+      "source_file": "lib/cli-help.bash",
+      "source_location": "L22"
+    },
+    {
+      "id": "lib_cli_help_zdots_cli_wants_help_strict",
+      "label": "zdots_cli_wants_help_strict()",
+      "_origin": "ast",
+      "community": 50,
+      "community_name": "cli-help.bash",
+      "file_type": "code",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_function"
+      },
+      "norm_label": "zdots_cli_wants_help_strict()",
+      "source_file": "lib/cli-help.bash",
+      "source_location": "L35"
     },
     {
       "id": "agents_skills_prototype_skill",
@@ -4967,7 +5204,7 @@
       "id": "agents_skills_prototype_ui_1_state_the_question_and_pick_n",
       "label": "1. State the question and pick N",
       "_origin": "ast",
-      "community": 6,
+      "community": 7,
       "community_name": "Process",
       "file_type": "document",
       "node_kind": "heading",
@@ -4979,7 +5216,7 @@
       "id": "agents_skills_prototype_ui_2_generate_radically_different_variants",
       "label": "2. Generate radically different variants",
       "_origin": "ast",
-      "community": 6,
+      "community": 7,
       "community_name": "Process",
       "file_type": "document",
       "node_kind": "heading",
@@ -4991,7 +5228,7 @@
       "id": "agents_skills_prototype_ui_3_wire_them_together",
       "label": "3. Wire them together",
       "_origin": "ast",
-      "community": 6,
+      "community": 7,
       "community_name": "Process",
       "file_type": "document",
       "node_kind": "heading",
@@ -5003,7 +5240,7 @@
       "id": "agents_skills_prototype_ui_4_build_the_floating_switcher",
       "label": "4. Build the floating switcher",
       "_origin": "ast",
-      "community": 6,
+      "community": 7,
       "community_name": "Process",
       "file_type": "document",
       "node_kind": "heading",
@@ -5015,7 +5252,7 @@
       "id": "agents_skills_prototype_ui_5_hand_it_over",
       "label": "5. Hand it over",
       "_origin": "ast",
-      "community": 6,
+      "community": 7,
       "community_name": "Process",
       "file_type": "document",
       "node_kind": "heading",
@@ -5027,7 +5264,7 @@
       "id": "agents_skills_prototype_ui_6_capture_the_answer_and_clean_up",
       "label": "6. Capture the answer and clean up",
       "_origin": "ast",
-      "community": 6,
+      "community": 7,
       "community_name": "Process",
       "file_type": "document",
       "node_kind": "heading",
@@ -5039,7 +5276,7 @@
       "id": "agents_skills_prototype_ui_anti_patterns",
       "label": "Anti-patterns",
       "_origin": "ast",
-      "community": 6,
+      "community": 7,
       "community_name": "Process",
       "file_type": "document",
       "node_kind": "heading",
@@ -5051,7 +5288,7 @@
       "id": "agents_skills_prototype_ui_process",
       "label": "Process",
       "_origin": "ast",
-      "community": 6,
+      "community": 7,
       "community_name": "Process",
       "file_type": "document",
       "node_kind": "heading",
@@ -5063,7 +5300,7 @@
       "id": "agents_skills_prototype_ui_sub_shape_a_adjustment_to_an_existing_page_preferred",
       "label": "Sub-shape A \u2014 adjustment to an existing page (preferred)",
       "_origin": "ast",
-      "community": 6,
+      "community": 7,
       "community_name": "Process",
       "file_type": "document",
       "node_kind": "heading",
@@ -5075,7 +5312,7 @@
       "id": "agents_skills_prototype_ui_sub_shape_b_a_new_page_last_resort",
       "label": "Sub-shape B \u2014 a new page (last resort)",
       "_origin": "ast",
-      "community": 6,
+      "community": 7,
       "community_name": "Process",
       "file_type": "document",
       "node_kind": "heading",
@@ -5087,7 +5324,7 @@
       "id": "agents_skills_prototype_ui_two_sub_shapes_strongly_prefer_sub_shape_a",
       "label": "Two sub-shapes \u2014 strongly prefer sub-shape A",
       "_origin": "ast",
-      "community": 6,
+      "community": 7,
       "community_name": "Process",
       "file_type": "document",
       "node_kind": "heading",
@@ -5099,7 +5336,7 @@
       "id": "agents_skills_prototype_ui_ui_prototype",
       "label": "UI Prototype",
       "_origin": "ast",
-      "community": 6,
+      "community": 7,
       "community_name": "Process",
       "file_type": "document",
       "node_kind": "heading",
@@ -5111,268 +5348,13 @@
       "id": "agents_skills_prototype_ui_when_this_is_the_right_shape",
       "label": "When this is the right shape",
       "_origin": "ast",
-      "community": 6,
+      "community": 7,
       "community_name": "Process",
       "file_type": "document",
       "node_kind": "heading",
       "norm_label": "when this is the right shape",
       "source_file": ".agents/skills/prototype/UI.md",
       "source_location": "L7"
-    },
-    {
-      "id": "lib_svc_health",
-      "label": "svc-health.bash",
-      "_origin": "ast",
-      "community": 7,
-      "community_name": "svc-health.bash",
-      "file_type": "code",
-      "metadata": {
-        "language": "bash",
-        "kind": "file"
-      },
-      "norm_label": "svc-health.bash",
-      "source_file": "lib/svc-health.bash",
-      "source_location": "L1"
-    },
-    {
-      "id": "lib_svc_health_bash__entry",
-      "label": "svc-health.bash script",
-      "_origin": "ast",
-      "community": 7,
-      "community_name": "svc-health.bash",
-      "file_type": "code",
-      "metadata": {
-        "language": "bash",
-        "kind": "bash_entrypoint"
-      },
-      "norm_label": "svc-health.bash script",
-      "source_file": "lib/svc-health.bash",
-      "source_location": "L1"
-    },
-    {
-      "id": "lib_svc_health_svc_die",
-      "label": "_svc_die()",
-      "_origin": "ast",
-      "community": 7,
-      "community_name": "svc-health.bash",
-      "file_type": "code",
-      "metadata": {
-        "language": "bash",
-        "kind": "bash_function"
-      },
-      "norm_label": "_svc_die()",
-      "source_file": "lib/svc-health.bash",
-      "source_location": "L31"
-    },
-    {
-      "id": "lib_svc_health_svc_health_loaded",
-      "label": "_SVC_HEALTH_LOADED",
-      "_origin": "ast",
-      "community": 7,
-      "community_name": "svc-health.bash",
-      "file_type": "code",
-      "metadata": {
-        "language": "bash",
-        "kind": "code"
-      },
-      "norm_label": "_svc_health_loaded",
-      "source_file": "lib/svc-health.bash",
-      "source_location": "L23"
-    },
-    {
-      "id": "lib_svc_health_svc_log",
-      "label": "_svc_log()",
-      "_origin": "ast",
-      "community": 7,
-      "community_name": "svc-health.bash",
-      "file_type": "code",
-      "metadata": {
-        "language": "bash",
-        "kind": "bash_function"
-      },
-      "norm_label": "_svc_log()",
-      "source_file": "lib/svc-health.bash",
-      "source_location": "L28"
-    },
-    {
-      "id": "lib_svc_health_svc_ok",
-      "label": "_svc_ok()",
-      "_origin": "ast",
-      "community": 7,
-      "community_name": "svc-health.bash",
-      "file_type": "code",
-      "metadata": {
-        "language": "bash",
-        "kind": "bash_function"
-      },
-      "norm_label": "_svc_ok()",
-      "source_file": "lib/svc-health.bash",
-      "source_location": "L29"
-    },
-    {
-      "id": "lib_svc_health_svc_warn",
-      "label": "_svc_warn()",
-      "_origin": "ast",
-      "community": 7,
-      "community_name": "svc-health.bash",
-      "file_type": "code",
-      "metadata": {
-        "language": "bash",
-        "kind": "bash_function"
-      },
-      "norm_label": "_svc_warn()",
-      "source_file": "lib/svc-health.bash",
-      "source_location": "L30"
-    },
-    {
-      "id": "lib_svc_health_zdots_svc_emit_span",
-      "label": "zdots_svc_emit_span()",
-      "_origin": "ast",
-      "community": 7,
-      "community_name": "svc-health.bash",
-      "file_type": "code",
-      "metadata": {
-        "language": "bash",
-        "kind": "bash_function"
-      },
-      "norm_label": "zdots_svc_emit_span()",
-      "source_file": "lib/svc-health.bash",
-      "source_location": "L128"
-    },
-    {
-      "id": "lib_svc_health_zdots_svc_health_check_url",
-      "label": "zdots_svc_health_check_url()",
-      "_origin": "ast",
-      "community": 7,
-      "community_name": "svc-health.bash",
-      "file_type": "code",
-      "metadata": {
-        "language": "bash",
-        "kind": "bash_function"
-      },
-      "norm_label": "zdots_svc_health_check_url()",
-      "source_file": "lib/svc-health.bash",
-      "source_location": "L93"
-    },
-    {
-      "id": "lib_svc_health_zdots_svc_logs",
-      "label": "zdots_svc_logs()",
-      "_origin": "ast",
-      "community": 7,
-      "community_name": "svc-health.bash",
-      "file_type": "code",
-      "metadata": {
-        "language": "bash",
-        "kind": "bash_function"
-      },
-      "norm_label": "zdots_svc_logs()",
-      "source_file": "lib/svc-health.bash",
-      "source_location": "L197"
-    },
-    {
-      "id": "lib_svc_health_zdots_svc_loopback_listening",
-      "label": "zdots_svc_loopback_listening()",
-      "_origin": "ast",
-      "community": 7,
-      "community_name": "svc-health.bash",
-      "file_type": "code",
-      "metadata": {
-        "language": "bash",
-        "kind": "bash_function"
-      },
-      "norm_label": "zdots_svc_loopback_listening()",
-      "source_file": "lib/svc-health.bash",
-      "source_location": "L61"
-    },
-    {
-      "id": "lib_svc_health_zdots_svc_new_span_id",
-      "label": "zdots_svc_new_span_id()",
-      "_origin": "ast",
-      "community": 7,
-      "community_name": "svc-health.bash",
-      "file_type": "code",
-      "metadata": {
-        "language": "bash",
-        "kind": "bash_function"
-      },
-      "norm_label": "zdots_svc_new_span_id()",
-      "source_file": "lib/svc-health.bash",
-      "source_location": "L189"
-    },
-    {
-      "id": "lib_svc_health_zdots_svc_now_ns",
-      "label": "zdots_svc_now_ns()",
-      "_origin": "ast",
-      "community": 7,
-      "community_name": "svc-health.bash",
-      "file_type": "code",
-      "metadata": {
-        "language": "bash",
-        "kind": "bash_function"
-      },
-      "norm_label": "zdots_svc_now_ns()",
-      "source_file": "lib/svc-health.bash",
-      "source_location": "L121"
-    },
-    {
-      "id": "lib_svc_health_zdots_svc_print_health",
-      "label": "zdots_svc_print_health()",
-      "_origin": "ast",
-      "community": 7,
-      "community_name": "svc-health.bash",
-      "file_type": "code",
-      "metadata": {
-        "language": "bash",
-        "kind": "bash_function"
-      },
-      "norm_label": "zdots_svc_print_health()",
-      "source_file": "lib/svc-health.bash",
-      "source_location": "L244"
-    },
-    {
-      "id": "lib_svc_health_zdots_svc_print_status",
-      "label": "zdots_svc_print_status()",
-      "_origin": "ast",
-      "community": 7,
-      "community_name": "svc-health.bash",
-      "file_type": "code",
-      "metadata": {
-        "language": "bash",
-        "kind": "bash_function"
-      },
-      "norm_label": "zdots_svc_print_status()",
-      "source_file": "lib/svc-health.bash",
-      "source_location": "L209"
-    },
-    {
-      "id": "lib_svc_health_zdots_svc_restart",
-      "label": "zdots_svc_restart()",
-      "_origin": "ast",
-      "community": 7,
-      "community_name": "svc-health.bash",
-      "file_type": "code",
-      "metadata": {
-        "language": "bash",
-        "kind": "bash_function"
-      },
-      "norm_label": "zdots_svc_restart()",
-      "source_file": "lib/svc-health.bash",
-      "source_location": "L109"
-    },
-    {
-      "id": "lib_svc_health_zdots_svc_wait_for_url",
-      "label": "zdots_svc_wait_for_url()",
-      "_origin": "ast",
-      "community": 7,
-      "community_name": "svc-health.bash",
-      "file_type": "code",
-      "metadata": {
-        "language": "bash",
-        "kind": "bash_function"
-      },
-      "norm_label": "zdots_svc_wait_for_url()",
-      "source_file": "lib/svc-health.bash",
-      "source_location": "L37"
     },
     {
       "id": "agents_skills_improve_codebase_architecture_html_report_call_graph_collapse",
@@ -5531,76 +5513,124 @@
       "source_location": "L102"
     },
     {
-      "id": "agents_skills_improve_codebase_architecture_skill_1_explore",
-      "label": "1. Explore",
+      "id": "lib_runtime",
+      "label": "runtime.bash",
       "_origin": "ast",
       "community": 9,
-      "community_name": "Process",
-      "file_type": "document",
-      "node_kind": "heading",
-      "norm_label": "1. explore",
-      "source_file": ".agents/skills/improve-codebase-architecture/SKILL.md",
-      "source_location": "L33"
+      "community_name": "runtime.bash",
+      "file_type": "code",
+      "metadata": {
+        "language": "bash",
+        "kind": "file"
+      },
+      "norm_label": "runtime.bash",
+      "source_file": "lib/runtime.bash",
+      "source_location": "L1"
     },
     {
-      "id": "agents_skills_improve_codebase_architecture_skill_2_present_candidates_as_an_html_report",
-      "label": "2. Present candidates as an HTML report",
+      "id": "lib_runtime_bash__entry",
+      "label": "runtime.bash script",
       "_origin": "ast",
       "community": 9,
-      "community_name": "Process",
-      "file_type": "document",
-      "node_kind": "heading",
-      "norm_label": "2. present candidates as an html report",
-      "source_file": ".agents/skills/improve-codebase-architecture/SKILL.md",
-      "source_location": "L47"
+      "community_name": "runtime.bash",
+      "file_type": "code",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_entrypoint"
+      },
+      "norm_label": "runtime.bash script",
+      "source_file": "lib/runtime.bash",
+      "source_location": "L1"
     },
     {
-      "id": "agents_skills_improve_codebase_architecture_skill_3_grilling_loop",
-      "label": "3. Grilling loop",
+      "id": "lib_runtime_ztranscribe_models_dir",
+      "label": "ztranscribe_models_dir()",
       "_origin": "ast",
       "community": 9,
-      "community_name": "Process",
-      "file_type": "document",
-      "node_kind": "heading",
-      "norm_label": "3. grilling loop",
-      "source_file": ".agents/skills/improve-codebase-architecture/SKILL.md",
-      "source_location": "L72"
+      "community_name": "runtime.bash",
+      "file_type": "code",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_function"
+      },
+      "norm_label": "ztranscribe_models_dir()",
+      "source_file": "lib/runtime.bash",
+      "source_location": "L39"
     },
     {
-      "id": "agents_skills_improve_codebase_architecture_skill_glossary",
-      "label": "Glossary",
+      "id": "lib_runtime_ztranscribe_prefer_ffmpeg_full",
+      "label": "ztranscribe_prefer_ffmpeg_full()",
       "_origin": "ast",
       "community": 9,
-      "community_name": "Process",
-      "file_type": "document",
-      "node_kind": "heading",
-      "norm_label": "glossary",
-      "source_file": ".agents/skills/improve-codebase-architecture/SKILL.md",
-      "source_location": "L10"
+      "community_name": "runtime.bash",
+      "file_type": "code",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_function"
+      },
+      "norm_label": "ztranscribe_prefer_ffmpeg_full()",
+      "source_file": "lib/runtime.bash",
+      "source_location": "L27"
     },
     {
-      "id": "agents_skills_improve_codebase_architecture_skill_improve_codebase_architecture",
-      "label": "Improve Codebase Architecture",
+      "id": "lib_runtime_ztranscribe_require_positive_int",
+      "label": "ztranscribe_require_positive_int()",
       "_origin": "ast",
       "community": 9,
-      "community_name": "Process",
-      "file_type": "document",
-      "node_kind": "heading",
-      "norm_label": "improve codebase architecture",
-      "source_file": ".agents/skills/improve-codebase-architecture/SKILL.md",
-      "source_location": "L6"
+      "community_name": "runtime.bash",
+      "file_type": "code",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_function"
+      },
+      "norm_label": "ztranscribe_require_positive_int()",
+      "source_file": "lib/runtime.bash",
+      "source_location": "L54"
     },
     {
-      "id": "agents_skills_improve_codebase_architecture_skill_process",
-      "label": "Process",
+      "id": "lib_runtime_ztranscribe_resolve_root",
+      "label": "ztranscribe_resolve_root()",
       "_origin": "ast",
       "community": 9,
-      "community_name": "Process",
-      "file_type": "document",
-      "node_kind": "heading",
-      "norm_label": "process",
-      "source_file": ".agents/skills/improve-codebase-architecture/SKILL.md",
-      "source_location": "L31"
+      "community_name": "runtime.bash",
+      "file_type": "code",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_function"
+      },
+      "norm_label": "ztranscribe_resolve_root()",
+      "source_file": "lib/runtime.bash",
+      "source_location": "L13"
+    },
+    {
+      "id": "lib_runtime_ztranscribe_runtime_loaded",
+      "label": "_ZTRANSCRIBE_RUNTIME_LOADED",
+      "_origin": "ast",
+      "community": 9,
+      "community_name": "runtime.bash",
+      "file_type": "code",
+      "metadata": {
+        "language": "bash",
+        "kind": "code"
+      },
+      "norm_label": "_ztranscribe_runtime_loaded",
+      "source_file": "lib/runtime.bash",
+      "source_location": "L9"
+    },
+    {
+      "id": "lib_runtime_ztranscribe_whisper_bin",
+      "label": "ztranscribe_whisper_bin()",
+      "_origin": "ast",
+      "community": 9,
+      "community_name": "runtime.bash",
+      "file_type": "code",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_function"
+      },
+      "norm_label": "ztranscribe_whisper_bin()",
+      "source_file": "lib/runtime.bash",
+      "source_location": "L45"
     }
   ],
   "links": [
@@ -5630,42 +5660,6 @@
     },
     {
       "source": "bin_whisper_ctl__entry",
-      "target": "bin_whisper_ctl_cmd_install",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "bin/whisper-ctl",
-      "source_location": "L104",
-      "weight": 1.0
-    },
-    {
-      "source": "bin_whisper_ctl__entry",
-      "target": "bin_whisper_ctl_usage",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "bin/whisper-ctl",
-      "source_location": "L104",
-      "weight": 1.0
-    },
-    {
-      "source": "bin_whisper_ctl__entry",
-      "target": "lib_cli_help_zdots_cli_wants_help_strict",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "bin/whisper-ctl",
-      "source_location": "L104",
-      "weight": 1.0
-    },
-    {
-      "source": "bin_whisper_ctl__entry",
       "target": "bin_whisper_ctl_cmd_download",
       "relation": "calls",
       "_origin": "ast",
@@ -5673,7 +5667,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "bin/whisper-ctl",
-      "source_location": "L105",
+      "source_location": "L100",
       "weight": 1.0
     },
     {
@@ -5685,31 +5679,31 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "bin/whisper-ctl",
-      "source_location": "L107",
+      "source_location": "L102",
       "weight": 1.0
     },
     {
-      "source": "bin_whisper_ctl_cmd_download",
-      "target": "lib_model_store_zdots_model_download",
+      "source": "bin_whisper_ctl__entry",
+      "target": "bin_whisper_ctl_cmd_install",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "bin/whisper-ctl",
-      "source_location": "L68",
+      "source_location": "L99",
       "weight": 1.0
     },
     {
-      "source": "bin_whisper_ctl_cmd_transcribe",
-      "target": "bin_whisper_ctl_binary",
+      "source": "bin_whisper_ctl__entry",
+      "target": "bin_whisper_ctl_usage",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "bin/whisper-ctl",
-      "source_location": "L78",
+      "source_location": "L99",
       "weight": 1.0
     },
     {
@@ -5721,7 +5715,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "bin/ztranscribe",
-      "source_location": "L132",
+      "source_location": "L125",
       "weight": 1.0
     },
     {
@@ -5733,7 +5727,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "bin/ztranscribe",
-      "source_location": "L187",
+      "source_location": "L163",
       "weight": 1.0
     },
     {
@@ -5745,7 +5739,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "recipes/yt-transcribe",
-      "source_location": "L132",
+      "source_location": "L125",
       "weight": 1.0
     },
     {
@@ -5757,7 +5751,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "recipes/yt-transcribe",
-      "source_location": "L187",
+      "source_location": "L163",
       "weight": 1.0
     },
     {
@@ -5769,7 +5763,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "lib/metadata.bash",
-      "source_location": "L146",
+      "source_location": "L134",
       "weight": 1.0
     },
     {
@@ -5781,7 +5775,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "lib/metadata.bash",
-      "source_location": "L147",
+      "source_location": "L135",
       "weight": 1.0
     },
     {
@@ -5793,7 +5787,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "lib/metadata.bash",
-      "source_location": "L148",
+      "source_location": "L136",
       "weight": 1.0
     },
     {
@@ -5829,7 +5823,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "lib/metadata.bash",
-      "source_location": "L127",
+      "source_location": "L120",
       "weight": 1.0
     },
     {
@@ -5841,7 +5835,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "lib/metadata.bash",
-      "source_location": "L139",
+      "source_location": "L127",
       "weight": 1.0
     },
     {
@@ -5853,7 +5847,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "lib/metadata.bash",
-      "source_location": "L102",
+      "source_location": "L100",
       "weight": 1.0
     },
     {
@@ -5865,7 +5859,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "lib/metadata.bash",
-      "source_location": "L112",
+      "source_location": "L107",
       "weight": 1.0
     },
     {
@@ -5877,7 +5871,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "lib/metadata.bash",
-      "source_location": "L92",
+      "source_location": "L90",
       "weight": 1.0
     },
     {
@@ -5889,7 +5883,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "lib/metadata.bash",
-      "source_location": "L95",
+      "source_location": "L93",
       "weight": 1.0
     },
     {
@@ -5901,7 +5895,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "lib/metadata.bash",
-      "source_location": "L97",
+      "source_location": "L95",
       "weight": 1.0
     },
     {
@@ -5913,7 +5907,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "lib/metadata.bash",
-      "source_location": "L97",
+      "source_location": "L95",
       "weight": 1.0
     },
     {
@@ -5953,18 +5947,6 @@
       "weight": 1.0
     },
     {
-      "source": "lib_model_store_zdots_model_prune",
-      "target": "lib_model_store_model_log",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "lib/model-store.bash",
-      "source_location": "L127",
-      "weight": 1.0
-    },
-    {
       "source": "lib_model_store_zdots_model_verify",
       "target": "lib_model_store_model_err",
       "relation": "calls",
@@ -6001,111 +5983,63 @@
       "weight": 1.0
     },
     {
-      "source": "lib_svc_health_zdots_svc_emit_span",
-      "target": "lib_svc_health_zdots_svc_new_span_id",
+      "source": "lib_trace_ztranscribe_trace_emit_span",
+      "target": "lib_trace_ztranscribe_trace_new_span_id",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "context": "call",
-      "source_file": "lib/svc-health.bash",
-      "source_location": "L145",
+      "source_file": "lib/trace.bash",
+      "source_location": "L57",
       "weight": 1.0
     },
     {
-      "source": "lib_svc_health_zdots_svc_health_check_url",
-      "target": "lib_svc_health_zdots_svc_loopback_listening",
+      "source": "lib_trace_ztranscribe_trace_run",
+      "target": "lib_trace_ztranscribe_trace_active",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "context": "call",
-      "source_file": "lib/svc-health.bash",
-      "source_location": "L102",
+      "source_file": "lib/trace.bash",
+      "source_location": "L115",
       "weight": 1.0
     },
     {
-      "source": "lib_svc_health_zdots_svc_print_health",
-      "target": "lib_svc_health_svc_ok",
+      "source": "lib_trace_ztranscribe_trace_run",
+      "target": "lib_trace_ztranscribe_trace_now_ns",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "context": "call",
-      "source_file": "lib/svc-health.bash",
-      "source_location": "L263",
+      "source_file": "lib/trace.bash",
+      "source_location": "L121",
       "weight": 1.0
     },
     {
-      "source": "lib_svc_health_zdots_svc_print_health",
-      "target": "lib_svc_health_svc_die",
+      "source": "lib_trace_ztranscribe_trace_run",
+      "target": "lib_trace_ztranscribe_trace_emit_span",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "context": "call",
-      "source_file": "lib/svc-health.bash",
-      "source_location": "L266",
+      "source_file": "lib/trace.bash",
+      "source_location": "L128",
       "weight": 1.0
     },
     {
-      "source": "lib_svc_health_zdots_svc_print_status",
-      "target": "lib_svc_health_svc_ok",
+      "source": "lib_trace_ztranscribe_trace_run",
+      "target": "lib_trace_ztranscribe_trace_new_span_id",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "context": "call",
-      "source_file": "lib/svc-health.bash",
-      "source_location": "L230",
-      "weight": 1.0
-    },
-    {
-      "source": "lib_svc_health_zdots_svc_print_status",
-      "target": "lib_svc_health_svc_warn",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "lib/svc-health.bash",
-      "source_location": "L232",
-      "weight": 1.0
-    },
-    {
-      "source": "lib_svc_health_zdots_svc_wait_for_url",
-      "target": "lib_svc_health_svc_log",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "lib/svc-health.bash",
-      "source_location": "L40",
-      "weight": 1.0
-    },
-    {
-      "source": "lib_svc_health_zdots_svc_wait_for_url",
-      "target": "lib_svc_health_svc_die",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "lib/svc-health.bash",
-      "source_location": "L43",
-      "weight": 1.0
-    },
-    {
-      "source": "lib_svc_health_zdots_svc_wait_for_url",
-      "target": "lib_svc_health_svc_ok",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "lib/svc-health.bash",
-      "source_location": "L48",
+      "source_file": "lib/trace.bash",
+      "source_location": "L128",
       "weight": 1.0
     },
     {
@@ -6117,7 +6051,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "recipes/transcribe",
-      "source_location": "L54",
+      "source_location": "L59",
       "weight": 1.0
     },
     {
@@ -9355,6 +9289,17 @@
       "weight": 1.0
     },
     {
+      "source": "lib_ai_summary",
+      "target": "lib_ai_summary_bash__entry",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/ai-summary.bash",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
       "source": "lib_cli_help",
       "target": "lib_cli_help_bash__entry",
       "relation": "contains",
@@ -9388,13 +9333,24 @@
       "weight": 1.0
     },
     {
-      "source": "lib_svc_health",
-      "target": "lib_svc_health_bash__entry",
+      "source": "lib_runtime",
+      "target": "lib_runtime_bash__entry",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "lib/svc-health.bash",
+      "source_file": "lib/runtime.bash",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "lib_trace",
+      "target": "lib_trace_bash__entry",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/trace.bash",
       "source_location": "L1",
       "weight": 1.0
     },
@@ -9505,18 +9461,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "bin/whisper-ctl",
-      "source_location": "L28",
-      "weight": 1.0
-    },
-    {
-      "source": "bin_whisper_ctl",
-      "target": "bin_whisper_ctl_binary",
-      "relation": "defines",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "bin/whisper-ctl",
-      "source_location": "L41",
+      "source_location": "L33",
       "weight": 1.0
     },
     {
@@ -9527,7 +9472,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "bin/whisper-ctl",
-      "source_location": "L48",
+      "source_location": "L46",
       "weight": 1.0
     },
     {
@@ -9538,7 +9483,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "bin/whisper-ctl",
-      "source_location": "L58",
+      "source_location": "L56",
       "weight": 1.0
     },
     {
@@ -9549,7 +9494,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "bin/whisper-ctl",
-      "source_location": "L71",
+      "source_location": "L69",
       "weight": 1.0
     },
     {
@@ -9560,7 +9505,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "bin/ztranscribe",
-      "source_location": "L161",
+      "source_location": "L137",
       "weight": 1.0
     },
     {
@@ -9571,7 +9516,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "bin/ztranscribe",
-      "source_location": "L48",
+      "source_location": "L42",
       "weight": 1.0
     },
     {
@@ -9582,7 +9527,40 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "bin/ztranscribe",
-      "source_location": "L55",
+      "source_location": "L48",
+      "weight": 1.0
+    },
+    {
+      "source": "lib_ai_summary",
+      "target": "lib_ai_summary_ztranscribe_ai_prepare",
+      "relation": "defines",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/ai-summary.bash",
+      "source_location": "L21",
+      "weight": 1.0
+    },
+    {
+      "source": "lib_ai_summary",
+      "target": "lib_ai_summary_ztranscribe_ai_summarize",
+      "relation": "defines",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/ai-summary.bash",
+      "source_location": "L72",
+      "weight": 1.0
+    },
+    {
+      "source": "lib_ai_summary",
+      "target": "lib_ai_summary_ztranscribe_ai_summary_loaded",
+      "relation": "defines",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/ai-summary.bash",
+      "source_location": "L9",
       "weight": 1.0
     },
     {
@@ -9615,7 +9593,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "lib/metadata.bash",
-      "source_location": "L124",
+      "source_location": "L119",
       "weight": 1.0
     },
     {
@@ -9626,7 +9604,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "lib/metadata.bash",
-      "source_location": "L136",
+      "source_location": "L124",
       "weight": 1.0
     },
     {
@@ -9703,7 +9681,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "lib/metadata.bash",
-      "source_location": "L54",
+      "source_location": "L53",
       "weight": 1.0
     },
     {
@@ -9714,7 +9692,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "lib/metadata.bash",
-      "source_location": "L79",
+      "source_location": "L78",
       "weight": 1.0
     },
     {
@@ -9737,17 +9715,6 @@
       "confidence_score": 1.0,
       "source_file": "lib/model-store.bash",
       "source_location": "L12",
-      "weight": 1.0
-    },
-    {
-      "source": "lib_model_store",
-      "target": "lib_model_store_zdots_model_prune",
-      "relation": "defines",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "lib/model-store.bash",
-      "source_location": "L121",
       "weight": 1.0
     },
     {
@@ -9784,168 +9751,135 @@
       "weight": 1.0
     },
     {
-      "source": "lib_svc_health",
-      "target": "lib_svc_health_zdots_svc_restart",
+      "source": "lib_runtime",
+      "target": "lib_runtime_ztranscribe_resolve_root",
       "relation": "defines",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "lib/svc-health.bash",
-      "source_location": "L109",
+      "source_file": "lib/runtime.bash",
+      "source_location": "L13",
       "weight": 1.0
     },
     {
-      "source": "lib_svc_health",
-      "target": "lib_svc_health_zdots_svc_now_ns",
+      "source": "lib_runtime",
+      "target": "lib_runtime_ztranscribe_prefer_ffmpeg_full",
       "relation": "defines",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "lib/svc-health.bash",
-      "source_location": "L121",
+      "source_file": "lib/runtime.bash",
+      "source_location": "L27",
       "weight": 1.0
     },
     {
-      "source": "lib_svc_health",
-      "target": "lib_svc_health_zdots_svc_emit_span",
+      "source": "lib_runtime",
+      "target": "lib_runtime_ztranscribe_models_dir",
       "relation": "defines",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "lib/svc-health.bash",
-      "source_location": "L128",
+      "source_file": "lib/runtime.bash",
+      "source_location": "L39",
       "weight": 1.0
     },
     {
-      "source": "lib_svc_health",
-      "target": "lib_svc_health_zdots_svc_new_span_id",
+      "source": "lib_runtime",
+      "target": "lib_runtime_ztranscribe_whisper_bin",
       "relation": "defines",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "lib/svc-health.bash",
-      "source_location": "L189",
+      "source_file": "lib/runtime.bash",
+      "source_location": "L45",
       "weight": 1.0
     },
     {
-      "source": "lib_svc_health",
-      "target": "lib_svc_health_zdots_svc_logs",
+      "source": "lib_runtime",
+      "target": "lib_runtime_ztranscribe_require_positive_int",
       "relation": "defines",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "lib/svc-health.bash",
-      "source_location": "L197",
+      "source_file": "lib/runtime.bash",
+      "source_location": "L54",
       "weight": 1.0
     },
     {
-      "source": "lib_svc_health",
-      "target": "lib_svc_health_zdots_svc_print_status",
+      "source": "lib_runtime",
+      "target": "lib_runtime_ztranscribe_runtime_loaded",
       "relation": "defines",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "lib/svc-health.bash",
-      "source_location": "L209",
+      "source_file": "lib/runtime.bash",
+      "source_location": "L9",
       "weight": 1.0
     },
     {
-      "source": "lib_svc_health",
-      "target": "lib_svc_health_svc_health_loaded",
+      "source": "lib_trace",
+      "target": "lib_trace_ztranscribe_trace_run",
       "relation": "defines",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "lib/svc-health.bash",
-      "source_location": "L23",
+      "source_file": "lib/trace.bash",
+      "source_location": "L101",
       "weight": 1.0
     },
     {
-      "source": "lib_svc_health",
-      "target": "lib_svc_health_zdots_svc_print_health",
+      "source": "lib_trace",
+      "target": "lib_trace_ztranscribe_trace_loaded",
       "relation": "defines",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "lib/svc-health.bash",
-      "source_location": "L244",
+      "source_file": "lib/trace.bash",
+      "source_location": "L15",
       "weight": 1.0
     },
     {
-      "source": "lib_svc_health",
-      "target": "lib_svc_health_svc_log",
+      "source": "lib_trace",
+      "target": "lib_trace_ztranscribe_trace_active",
       "relation": "defines",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "lib/svc-health.bash",
-      "source_location": "L28",
+      "source_file": "lib/trace.bash",
+      "source_location": "L20",
       "weight": 1.0
     },
     {
-      "source": "lib_svc_health",
-      "target": "lib_svc_health_svc_ok",
+      "source": "lib_trace",
+      "target": "lib_trace_ztranscribe_trace_now_ns",
       "relation": "defines",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "lib/svc-health.bash",
-      "source_location": "L29",
+      "source_file": "lib/trace.bash",
+      "source_location": "L27",
       "weight": 1.0
     },
     {
-      "source": "lib_svc_health",
-      "target": "lib_svc_health_svc_warn",
+      "source": "lib_trace",
+      "target": "lib_trace_ztranscribe_trace_new_span_id",
       "relation": "defines",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "lib/svc-health.bash",
-      "source_location": "L30",
+      "source_file": "lib/trace.bash",
+      "source_location": "L32",
       "weight": 1.0
     },
     {
-      "source": "lib_svc_health",
-      "target": "lib_svc_health_svc_die",
+      "source": "lib_trace",
+      "target": "lib_trace_ztranscribe_trace_emit_span",
       "relation": "defines",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "lib/svc-health.bash",
-      "source_location": "L31",
-      "weight": 1.0
-    },
-    {
-      "source": "lib_svc_health",
-      "target": "lib_svc_health_zdots_svc_wait_for_url",
-      "relation": "defines",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "lib/svc-health.bash",
-      "source_location": "L37",
-      "weight": 1.0
-    },
-    {
-      "source": "lib_svc_health",
-      "target": "lib_svc_health_zdots_svc_loopback_listening",
-      "relation": "defines",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "lib/svc-health.bash",
-      "source_location": "L61",
-      "weight": 1.0
-    },
-    {
-      "source": "lib_svc_health",
-      "target": "lib_svc_health_zdots_svc_health_check_url",
-      "relation": "defines",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "lib/svc-health.bash",
-      "source_location": "L93",
+      "source_file": "lib/trace.bash",
+      "source_location": "L42",
       "weight": 1.0
     },
     {
@@ -9989,7 +9923,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "recipes/transcribe",
-      "source_location": "L25",
+      "source_location": "L30",
       "weight": 1.0
     },
     {
@@ -10000,7 +9934,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "recipes/yt-transcribe",
-      "source_location": "L161",
+      "source_location": "L137",
       "weight": 1.0
     },
     {
@@ -10011,7 +9945,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "recipes/yt-transcribe",
-      "source_location": "L48",
+      "source_location": "L42",
       "weight": 1.0
     },
     {
@@ -10022,7 +9956,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "recipes/yt-transcribe",
-      "source_location": "L55",
+      "source_location": "L48",
       "weight": 1.0
     },
     {
@@ -10552,32 +10486,8 @@
       "source_file": "groma/systems/ztranscribe/containers/ztranscribe-cli/container.md",
       "source_location": "L21",
       "weight": 1.0
-    },
-    {
-      "source": "bin_whisper_ctl",
-      "target": "lib_model_store",
-      "relation": "imports_from",
-      "_origin": "ast",
-      "confidence": "INFERRED",
-      "confidence_score": 0.55,
-      "context": "import",
-      "source_file": "bin/whisper-ctl",
-      "source_location": "L15",
-      "weight": 1.0
-    },
-    {
-      "source": "bin_whisper_ctl",
-      "target": "lib_cli_help",
-      "relation": "imports_from",
-      "_origin": "ast",
-      "confidence": "INFERRED",
-      "confidence_score": 0.55,
-      "context": "import",
-      "source_file": "bin/whisper-ctl",
-      "source_location": "L16",
-      "weight": 1.0
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "965ac908c301e9b5af147dbafe2368dc1a91e608"
+  "built_at_commit": "a1737afd9c0eb2ff2cbf6742671d73f0113316d2"
 }

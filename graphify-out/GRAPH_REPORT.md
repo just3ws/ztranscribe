@@ -1,16 +1,16 @@
-# Graph Report - ztranscribe  (2026-11-15)
+# Graph Report - ztranscribe  (2026-11-22)
 
 ## Corpus Check
-- 81 files · ~38,341 words
+- 83 files · ~37,694 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 434 nodes · 448 edges · 47 communities (32 shown, 11 thin omitted)
-- Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 2 edges (avg confidence: 0.5)
+- 436 nodes · 438 edges · 51 communities (33 shown, 14 thin omitted)
+- Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `965ac908`
+- Built from commit: `a1737afd`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -20,11 +20,11 @@
 - Triage
 - What You Must Do When Invoked
 - tdd/SKILL.md
-- whisper-ctl
+- model-store.bash
 - Process
-- svc-health.bash
+- Process
 - HTML Report Format
-- Process
+- runtime.bash
 - Diagnose
 - Process
 - metadata.bash
@@ -32,7 +32,7 @@
 - to-prd/SKILL.md
 - Writing Skills
 - yt-transcribe script
-- Dependency categories
+- improve-codebase-architecture/SKILL.md
 - System Cartography & Schema Topology
 - /ponytail — Reducing Premature Technical Debt
 - AGENTS.md — Core Context for AI Agents
@@ -57,7 +57,11 @@
 - ztranscribe-cli/container.md
 - pre-commit
 - pre-push
+- trace.bash
+- whisper-ctl
 - zt-001 - Add-static-type-checking-gate-pyright-mypy-and-JSONSchema-contract-test-for-diarize.py-JSONL-output.md
+- ai-summary.bash
+- cli-help.bash
 
 ## God Nodes (most connected - your core abstractions)
 1. `What You Must Do When Invoked` - 12 edges
@@ -77,11 +81,11 @@
 ## Import Cycles
 - None detected.
 
-## Communities (47 total, 11 thin omitted)
+## Communities (51 total, 14 thin omitted)
 
 ### Community 0 - "During the session"
-Cohesion: 0.06
-Nodes (29): ADR Format, Numbering, Optional sections, Template, What qualifies, When to offer an ADR, CONTEXT.md Format, Rules (+21 more)
+Cohesion: 0.09
+Nodes (19): ADR Format, Numbering, Optional sections, Template, What qualifies, When to offer an ADR, CONTEXT.md Format, Rules (+11 more)
 
 ### Community 1 - "setup-matt-pocock-skills/SKILL.md"
 Cohesion: 0.06
@@ -99,25 +103,21 @@ Nodes (24): For /graphify add and --watch, For /graphify query, For the commit h
 Cohesion: 0.09
 Nodes (17): Deep Modules, Interface Design for Testability, Designing for Mockability, When to Mock, Refactor Candidates, 1. Planning, 2. Tracer Bullet, 3. Incremental Loop (+9 more)
 
-### Community 5 - "whisper-ctl"
-Cohesion: 0.19
-Nodes (15): whisper-ctl script, _binary(), cmd_download(), cmd_install(), cmd_transcribe(), usage(), cli-help.bash script, zdots_cli_wants_help_strict() (+7 more)
+### Community 5 - "model-store.bash"
+Cohesion: 0.57
+Nodes (6): model-store.bash script, _model_err(), _model_hf_sha256(), _model_log(), zdots_model_download(), zdots_model_verify()
 
 ### Community 6 - "Process"
-Cohesion: 0.07
-Nodes (28): 1. State the question, 2. Pick the language, 3. Isolate the logic in a portable module, 4. Build the smallest TUI that exposes the state, 5. Make it runnable in one command, 6. Hand it over, 7. Capture the answer, Anti-patterns (+20 more)
+Cohesion: 0.12
+Nodes (15): 1. State the question, 2. Pick the language, 3. Isolate the logic in a portable module, 4. Build the smallest TUI that exposes the state, 5. Make it runnable in one command, 6. Hand it over, 7. Capture the answer, Anti-patterns (+7 more)
 
-### Community 7 - "svc-health.bash"
-Cohesion: 0.18
-Nodes (13): svc-health.bash script, _svc_die(), _SVC_HEALTH_LOADED, _svc_log(), _svc_ok(), _svc_warn(), zdots_svc_emit_span(), zdots_svc_health_check_url() (+5 more)
+### Community 7 - "Process"
+Cohesion: 0.15
+Nodes (13): 1. State the question and pick N, 2. Generate radically different variants, 3. Wire them together, 4. Build the floating switcher, 5. Hand it over, 6. Capture the answer and clean up, Anti-patterns, Process (+5 more)
 
 ### Community 8 - "HTML Report Format"
 Cohesion: 0.15
 Nodes (13): Call-graph collapse, Candidate card, Cross-section (good for layered shallowness), Diagram patterns, Hand-built boxes-and-arrows (when Mermaid's layout fights you), Header, HTML Report Format, Mass diagram (good for "interface as wide as implementation") (+5 more)
-
-### Community 9 - "Process"
-Cohesion: 0.33
-Nodes (6): 1. Explore, 2. Present candidates as an HTML report, 3. Grilling loop, Glossary, Improve Codebase Architecture, Process
 
 ### Community 10 - "Diagnose"
 Cohesion: 0.17
@@ -147,9 +147,9 @@ Nodes (8): Description Requirements, Process, Review Checklist, SKILL.md Templat
 Cohesion: 0.33
 Nodes (7): yt-transcribe script, resolve_model(), usage(), ZDOTS_SERVICE_NAME, resolve_model(), usage(), ZDOTS_SERVICE_NAME
 
-### Community 17 - "Dependency categories"
-Cohesion: 0.25
-Nodes (8): 1. In-process, 2. Local-substitutable, 3. Remote but owned (Ports & Adapters), 4. True external (Mock), Deepening, Dependency categories, Seam discipline, Testing strategy: replace, don't layer
+### Community 17 - "improve-codebase-architecture/SKILL.md"
+Cohesion: 0.08
+Nodes (24): 1. In-process, 2. Local-substitutable, 3. Remote but owned (Ports & Adapters), 4. True external (Mock), Deepening, Dependency categories, Seam discipline, Testing strategy: replace, don't layer (+16 more)
 
 ### Community 18 - "System Cartography & Schema Topology"
 Cohesion: 0.22
@@ -203,29 +203,37 @@ Nodes (3): Creating and Managing Tasks, Issue Tracker: Backlog.md CLI (`backlog`
 Cohesion: 0.16
 Nodes (7): Relationships, Relationships, Steps, Steps, Relationships, Relationships, Relationships
 
+### Community 45 - "trace.bash"
+Cohesion: 0.43
+Nodes (7): trace.bash script, ztranscribe_trace_active(), ztranscribe_trace_emit_span(), _ZTRANSCRIBE_TRACE_LOADED, ztranscribe_trace_new_span_id(), ztranscribe_trace_now_ns(), ztranscribe_trace_run()
+
+### Community 46 - "whisper-ctl"
+Cohesion: 0.60
+Nodes (5): whisper-ctl script, cmd_download(), cmd_install(), cmd_transcribe(), usage()
+
 ### Community 48 - "zt-001 - Add-static-type-checking-gate-pyright-mypy-and-JSONSchema-contract-test-for-diarize.py-JSONL-output.md"
 Cohesion: 0.50
 Nodes (3): Acceptance Criteria, Definition of Done, Description
 
 ## Knowledge Gaps
-- **236 isolated node(s):** `cli-help.bash script`, `model-store.bash script`, `svc-health.bash script`, `_SVC_HEALTH_LOADED`, `ytdlp.bash script` (+231 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 276 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **11 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **240 isolated node(s):** `ai-summary.bash script`, `_ZTRANSCRIBE_AI_SUMMARY_LOADED`, `cli-help.bash script`, `model-store.bash script`, `runtime.bash script` (+235 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 285 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **14 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `HTML Report Format` connect `HTML Report Format` to `During the session`?**
+- **Why does `HTML Report Format` connect `HTML Report Format` to `improve-codebase-architecture/SKILL.md`?**
   _High betweenness centrality (0.007) - this node is a cross-community bridge._
-- **Why does `Deepening` connect `Dependency categories` to `During the session`?**
-  _High betweenness centrality (0.004) - this node is a cross-community bridge._
-- **What connects `cli-help.bash script`, `model-store.bash script`, `svc-health.bash script` to the rest of the system?**
-  _236 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **What connects `ai-summary.bash script`, `_ZTRANSCRIBE_AI_SUMMARY_LOADED`, `cli-help.bash script` to the rest of the system?**
+  _240 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `During the session` be split into smaller, more focused modules?**
-  _Cohesion score 0.06006006006006006 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.09090909090909091 - nodes in this community are weakly interconnected._
 - **Should `setup-matt-pocock-skills/SKILL.md` be split into smaller, more focused modules?**
   _Cohesion score 0.06451612903225806 - nodes in this community are weakly interconnected._
 - **Should `Triage` be split into smaller, more focused modules?**
   _Cohesion score 0.06451612903225806 - nodes in this community are weakly interconnected._
 - **Should `What You Must Do When Invoked` be split into smaller, more focused modules?**
   _Cohesion score 0.08 - nodes in this community are weakly interconnected._
+- **Should `tdd/SKILL.md` be split into smaller, more focused modules?**
+  _Cohesion score 0.08695652173913043 - nodes in this community are weakly interconnected._

@@ -16,11 +16,16 @@
 set -euo pipefail
 trap '' PIPE
 
-ZTRANSCRIBE_ROOT="${ZTRANSCRIBE_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
+_SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck source=lib/runtime.bash
+source "${ZTRANSCRIBE_ROOT:-${_SCRIPT_DIR}/..}/lib/runtime.bash"
+ZTRANSCRIBE_ROOT="${ZTRANSCRIBE_ROOT:-$(ztranscribe_resolve_root "${BASH_SOURCE[0]}")}"
 export ZTRANSCRIBE_ROOT
-ZDOTDIR="${ZDOTDIR:-$HOME/.config/zsh}"
+unset _SCRIPT_DIR
+
+# shellcheck source=lib/ai-summary.bash
+source "${ZTRANSCRIBE_ROOT}/lib/ai-summary.bash"
 WHISPER_CTL="${ZTRANSCRIBE_ROOT}/bin/whisper-ctl"
-AI_QUERY="${ZTRANSCRIBE_AI_QUERY:-${ZDOTDIR}/bin/ai-query}"
 
 usage() {
   cat <<EOF
@@ -43,7 +48,7 @@ PUBLIC_CONTENT=false
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
-    --summary-only) SUMMARY_ONLY=true; shift ;;
+    --summary-only)   SUMMARY_ONLY=true; shift ;;
     --public-content) PUBLIC_CONTENT=true; shift ;;
     --ai-backend)
       if [[ $# -lt 2 || -z "$2" ]]; then
@@ -51,9 +56,9 @@ while [[ $# -gt 0 ]]; do
         exit 1
       fi
       AI_BACKEND="$2"; shift 2 ;;
-    -h|--help)      usage; exit 0 ;;
-    --*)            printf 'recipe/transcribe: unknown option: %s\n' "$1" >&2; usage >&2; exit 1 ;;
-    *)              AUDIO_FILE="$1"; shift ;;
+    -h|--help)        usage; exit 0 ;;
+    --*)              printf 'recipe/transcribe: unknown option: %s\n' "$1" >&2; usage >&2; exit 1 ;;
+    *)                AUDIO_FILE="$1"; shift ;;
   esac
 done
 
@@ -61,29 +66,8 @@ if [[ -z "$AUDIO_FILE" ]]; then
   usage; exit 1
 fi
 
-AI_QUERY_ARGS=()
-HEALTH_URL="${ZDOTS_AI_ENDPOINT:-http://127.0.0.1:11500}/health"
-case "$AI_BACKEND" in
-  local)   ;;
-  apfel)   AI_QUERY_ARGS=(--apfel); HEALTH_URL="http://127.0.0.1:11434/health" ;;
-  gateway) AI_QUERY_ARGS=(--gateway); HEALTH_URL="http://127.0.0.1:${ZDOTS_OMP_GATEWAY_PORT:-11510}/health" ;;
-  *)       printf 'recipe/transcribe: unknown --ai-backend: %s (expected local, apfel, or gateway)\n' "$AI_BACKEND" >&2; exit 1 ;;
-esac
-
-if [[ "$AI_BACKEND" == "gateway" && "$PUBLIC_CONTENT" != true ]]; then
-  printf 'recipe/transcribe: gateway summaries require --public-content confirmation.\n' >&2
-  exit 1
-fi
-if [[ ! -x "$AI_QUERY" ]]; then
-  printf 'recipe/transcribe: summary requires an executable ai-query adapter; set ZTRANSCRIBE_AI_QUERY or install zdots.\n' >&2
-  exit 1
-fi
-
-# Pre-flight
-if ! curl -sf -m 2 "$HEALTH_URL" >/dev/null 2>&1; then
-  printf 'recipe/transcribe: AI backend (%s) is not responding at %s.\n' "$AI_BACKEND" "$HEALTH_URL" >&2
-  exit 1
-fi
+# Pre-flight: validate backend, privacy gate, adapter, and backend health.
+ztranscribe_ai_prepare "recipe/transcribe" "$AI_BACKEND" "$PUBLIC_CONTENT" true || exit 1
 
 # 1. Transcribe
 printf '── Transcribing %s ...\n' "$AUDIO_FILE" >&2
@@ -97,8 +81,7 @@ fi
 
 # 2. Summarize
 printf '── Summarizing transcript ...\n' >&2
-CONTEXT=$(zdots-ctx hydrate transcription --json 2>/dev/null || echo "")
-SUMMARY=$(cat "$RAW_TXT" | "$AI_QUERY" "${AI_QUERY_ARGS[@]+"${AI_QUERY_ARGS[@]}"}" --system "$CONTEXT" "Clean up this transcript and provide a concise executive summary with action items.")
+SUMMARY=$(ztranscribe_ai_summarize "$RAW_TXT")
 
 # 3. Output
 if $SUMMARY_ONLY; then

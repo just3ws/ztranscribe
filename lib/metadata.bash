@@ -39,9 +39,8 @@ _has_yq() { command -v yq >/dev/null 2>&1; }
 _zdots_meta_get_file() {
   local service="$1"
   case "$service" in
-    ai|whisper) echo "$ZDOTS_META_DIR/ai-models.yaml" ;;
-    otel) echo "$ZDOTS_META_DIR/otel-collector.yaml" ;;
-    *)    return 1 ;;
+    whisper) echo "$ZDOTS_META_DIR/ai-models.yaml" ;;
+    *)       return 1 ;;
   esac
 }
 
@@ -83,7 +82,6 @@ zdots_meta_resolve_yaml() {
   # Cache key includes the active profile so env-var overrides invalidate correctly.
   local _ckey
   case "$service" in
-    ai)      _ckey="${service}:${ZDOTS_AI_PROFILE:-}" ;;
     whisper) _ckey="${service}:${ZDOTS_WHISPER_PROFILE:-}" ;;
     *)       _ckey="$service" ;;
   esac
@@ -98,9 +96,6 @@ zdots_meta_resolve_yaml() {
 
     local _json
     case "$service" in
-      ai)
-        _json=$(_zdots_meta_resolve_profile "$file" "profiles" ".default_profile" "ZDOTS_AI_PROFILE" ".server" "")
-        ;;
       whisper)
         _json=$(_zdots_meta_resolve_profile "$file" "whisper_profiles" ".default_whisper_profile" "ZDOTS_WHISPER_PROFILE" "" "")
         ;;
@@ -122,14 +117,7 @@ zdots_meta_resolve_yaml() {
 
 # zdots_meta_dump <service>
 zdots_meta_dump() {
-  local service="$1"
-  if [[ "$service" == "platform" ]]; then
-    local ai; ai=$(zdots_meta_resolve_yaml ai)
-    local otel; otel=$(zdots_meta_resolve_yaml otel)
-    printf '{"ai":%s,"otel":%s}\n' "$ai" "$otel"
-  else
-    zdots_meta_resolve_yaml "$service"
-  fi
+  zdots_meta_resolve_yaml "$1"
 }
 
 # zdots_meta_env <service>

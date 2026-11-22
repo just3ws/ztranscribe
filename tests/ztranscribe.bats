@@ -72,3 +72,53 @@ setup() {
   [ "$status" -eq 1 ]
   [[ "$output" == *"summary requires an executable ai-query adapter"* ]]
 }
+
+@test "ztranscribe_trace_run preserves stdout and exit code when untraced" {
+  run bash -c '
+    unset ZDOTS_TRACE_ID TRACEPARENT
+    source "$1/lib/trace.bash"
+    out=$(ztranscribe_trace_run "test.ok" "k=v" -- printf "hello")
+    [[ "$out" == "hello" ]]
+    set +e
+    ztranscribe_trace_run "test.fail" "k=v" -- bash -c "exit 7"
+    rc=$?
+    exit "$rc"
+  ' _ "$ZTRANSCRIBE_ROOT"
+  [ "$status" -eq 7 ]
+}
+
+@test "ztranscribe_require_positive_int rejects zero and non-numeric values" {
+  run bash -c '
+    source "$1/lib/runtime.bash"
+    ztranscribe_require_positive_int "0" "ZDOTS_WHISPER_THREADS" "test"
+  ' _ "$ZTRANSCRIBE_ROOT"
+  [ "$status" -eq 2 ]
+  [[ "$output" == *"ZDOTS_WHISPER_THREADS must be a positive integer"* ]]
+
+  run bash -c '
+    source "$1/lib/runtime.bash"
+    ztranscribe_require_positive_int "8" "ZDOTS_WHISPER_THREADS" "test"
+  ' _ "$ZTRANSCRIBE_ROOT"
+  [ "$status" -eq 0 ]
+}
+
+@test "diarize mock mode writes both sidecar and speaker-merged whisper JSON" {
+  command -v uv >/dev/null 2>&1 || skip "uv not installed"
+  local tmpdir
+  tmpdir="$(mktemp -d)"
+  cat > "${tmpdir}/sample.json" <<'EOF'
+{"transcription": [{"offsets": {"from": 0, "to": 5000}, "text": "hello"}]}
+EOF
+  run env HUGGINGFACE_TOKEN=mock "$ZTRANSCRIBE_ROOT/bin/diarize" \
+    "${tmpdir}/dummy.wav" "${tmpdir}/sample.json" \
+    --sidecar "${tmpdir}/diarization.json" \
+    --output "${tmpdir}/sample.speaker.json"
+  [ "$status" -eq 0 ]
+  [[ -f "${tmpdir}/diarization.json" ]]
+  [[ -f "${tmpdir}/sample.speaker.json" ]]
+  run jq -r '.segments[0].speaker' "${tmpdir}/diarization.json"
+  [ "$output" = "SPEAKER_00" ]
+  run jq -r '.transcription[0].speaker' "${tmpdir}/sample.speaker.json"
+  [ "$output" = "SPEAKER_00" ]
+  rm -rf "$tmpdir"
+}

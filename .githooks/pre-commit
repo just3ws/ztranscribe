@@ -1,5 +1,5 @@
 #!/usr/bin/env zsh
-# .githooks/pre-commit — fast staged-file shellcheck gate for ztranscribe.
+# .githooks/pre-commit — fast staged-file lint gate for ztranscribe.
 set -euo pipefail
 
 repo_root="$(git rev-parse --show-toplevel)"
@@ -9,12 +9,27 @@ staged=("${(@f)$(git diff --cached --name-only --diff-filter=ACM)}")
 (( ${#staged[@]} )) || exit 0
 
 sh_files=()
+py_files=()
 for f in "${staged[@]}"; do
+  [[ -f "$f" && ! -L "$f" ]] || continue
   case "$f" in
-    bin/*|*.sh|*.bash) [[ -f "$f" ]] && sh_files+=("$f") ;;
+    *.sh|*.bash)
+      sh_files+=("$f")
+      ;;
+    bin/*|recipes/*)
+      shebang=$(head -n 1 "$f" 2>/dev/null || true)
+      case "$shebang" in
+        *bash*|*sh*|*zsh*) sh_files+=("$f") ;;
+        *python*|*"uv run"*) py_files+=("$f") ;;
+      esac
+      ;;
   esac
 done
 
 if (( ${#sh_files[@]} )) && command -v shellcheck >/dev/null 2>&1; then
   shellcheck -x -S error "${sh_files[@]}"
+fi
+
+if (( ${#py_files[@]} )) && command -v python3 >/dev/null 2>&1; then
+  PYTHONDONTWRITEBYTECODE=1 python3 -m py_compile "${py_files[@]}"
 fi
