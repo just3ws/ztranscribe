@@ -1,12 +1,13 @@
-.TH ZTRANSCRIBE 1 "2026-10-20" "zdots" "zdots manual"
+.TH ZTRANSCRIBE 1 "2026-11-28" "ztranscribe" "ztranscribe manual"
 .SH NAME
-ztranscribe \- ztranscribe \-\-from\-wav <wav> \-\-output\-base <base> [options]
+ztranscribe \- Apple Silicon audio/video transcription and speaker diarization CLI
 .SH SYNOPSIS
-See OPTIONS below (generated from \fBztranscribe --help\fR).
+See OPTIONS below (aligned with \fBztranscribe --help\fR).
 .SH OPTIONS
 .nf
-Usage: ztranscribe <youtube_url> [options]
+Usage: ztranscribe <youtube_url|local_media_file> [options]
        ztranscribe --from-wav <wav> --output-base <base> [options]
+       ztranscribe doctor [--json]
 
 High-performance YouTube transcription pipeline. Downloads best audio,
 captures full metadata, and transcribes using whisper.cpp.

@@ -1,15 +1,30 @@
 # ztranscribe
 
+- **Applies to version:** `0893026.M3`
+- **Last verified:** `2026-11-28`
+- **Reconfirm by:** `2027-02-26`
+
 High-performance macOS Apple Silicon audio/video transcription and speaker diarization CLI powered by `whisper.cpp`, `ffmpeg-full`, `yt-dlp`, and `pyannote.audio`.
 
 Core transcription runs as a CLI without a ztranscribe daemon or web server. Optional summaries require a configured AI backend and the supported `ai-query` adapter. The engine can be used directly or integrated with `zdots` and `media-pipeline`.
 
-## Architecture & Binaries
+## Architecture & Diagrams
 
-- `bin/ztranscribe` (`recipes/yt-transcribe`) — Full YouTube & local media transcription pipeline (supports `--prep-only` and windowed `--from-wav` chunking, `--json-full` token confidence, `--diarize`, and `--summarize`).
-- `bin/whisper-ctl` — `whisper.cpp` installation, HuggingFace model download/SHA256 verification (`standard`, `max-accuracy`, `light`), and direct file transcription.
-- `bin/diarize` — Speaker diarization alignment via `pyannote.audio`.
+Build-time D2 SVGs (compiled with `bin/ztranscribe-diagrams build` and drift-checked with `bin/ztranscribe-diagrams check`) are indexed in [docs/diagrams/README.md](docs/diagrams/README.md).
+
+![ztranscribe System Context and Platform Seams](docs/diagrams/svg/ztranscribe-architecture.svg)
+
+![ztranscribe Audio/Video Transcription and Diarization Pipeline](docs/diagrams/svg/ztranscribe-pipeline.svg)
+
+### Binaries & Contracts
+
+- `bin/ztranscribe` (`recipes/yt-transcribe`) — Full YouTube & local media transcription pipeline (supports `--prep-only`, windowed `--from-wav` chunking, `--split-on-word` VTT alignment, `--json-full` token confidence, `--diarize`, `--summarize`, and `doctor [--json]`).
+- `bin/whisper-ctl` — `whisper.cpp` installation, HuggingFace model download/verification (`standard`, `max-accuracy`, `light`), and direct file transcription.
+- `bin/diarize` — Speaker diarization alignment via `pyannote.audio` (`uv`-managed, strict `mypy` gated).
+- `bin/ztranscribe-diagrams` — Build-time D2/Graphviz SVG compiler and drift checker (`build` / `check`).
 - `recipes/transcribe` — Quick audio-to-summary CLI recipe.
+- `schemas/doctor.schema.json` — JSON Schema for the `ztranscribe.doctor.v1` health seam (`ztranscribe doctor --json`).
+- `schemas/diarization-sidecar.schema.json` — JSON Schema for `bin/diarize` sidecar output.
 
 ## Plugin Integration
 
@@ -19,6 +34,9 @@ Core transcription runs as a CLI without a ztranscribe daemon or web server. Opt
 ## Usage
 
 ```bash
+# Check environment & model health (ztranscribe.doctor.v1)
+ztranscribe doctor --json
+
 # Manage Whisper models
 whisper-ctl config
 whisper-ctl model-download

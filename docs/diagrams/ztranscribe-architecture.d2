@@ -1,0 +1,86 @@
+direction: right
+
+title: "ztranscribe System Context & Platform Seams" {
+  near: top-center
+  shape: text
+  style.font-size: 20
+  style.bold: true
+}
+
+callers: "Callers & Orchestrators" {
+  style.fill: "#f7efe1"
+  style.stroke: "#b45309"
+  style.border-radius: 8
+  operator: "Operator Terminal\nztranscribe | whisper-ctl | diarize" {
+    style.fill: "#fffdf8"
+    style.stroke: "#b45309"
+    tooltip: "Direct standalone CLI invocation (no zdots daemon required)"
+  }
+  zdots: "zdots (~/.config/zsh)\nbin/whisper-ctl delegation + tx/txs" {
+    style.fill: "#fffdf8"
+    style.stroke: "#b45309"
+    tooltip: "Discovers ztranscribe via ZDOTS_ZTRANSCRIBE_ROOT and delegates whisper-ctl"
+  }
+  mp: "media-pipeline (Rails)\nEnrichMediaAssetJob & Health Probe" {
+    style.fill: "#fffdf8"
+    style.stroke: "#b45309"
+    tooltip: "Sole canonical STT engine and mandatory publish gate"
+  }
+}
+
+system: "ztranscribe (Astronomicon 0893026.M3)" {
+  style.fill: "#e6f4f1"
+  style.stroke: "#0f766e"
+  style.border-radius: 8
+  cli: "bin/ztranscribe\n(recipes/yt-transcribe)" {
+    style.fill: "#fffdf8"
+    style.stroke: "#0f766e"
+    style.bold: true
+    tooltip: "Primary transcription CLI and doctor --json entrypoint"
+  }
+  doctor: "lib/doctor.bash\nztranscribe.doctor.v1\nschemas/doctor.schema.json" {
+    style.fill: "#fffdf8"
+    style.stroke: "#0f766e"
+    tooltip: "Machine-readable health seam verifying binaries, models, and diarize availability"
+  }
+  whisper_ctl: "bin/whisper-ctl\netc/ai-models.yaml" {
+    style.fill: "#fffdf8"
+    style.stroke: "#0f766e"
+    tooltip: "Installs whisper.cpp and manages GGML model profiles"
+  }
+  diarize: "bin/diarize (Python / uv)\nschemas/diarization-sidecar.schema.json" {
+    style.fill: "#fffdf8"
+    style.stroke: "#0f766e"
+    tooltip: "Strict mypy-gated pyannote.audio speaker diarization aligner"
+  }
+  cli -> doctor: "doctor --json"
+  cli -> whisper_ctl: "Model Resolution"
+  cli -> diarize: "--diarize"
+}
+
+backends: "Local Runtimes & Optional Adapters" {
+  style.fill: "#f8fafc"
+  style.stroke: "#2775a6"
+  style.border-radius: 8
+  metal: "whisper.cpp + ffmpeg-full + yt-dlp\nApple Silicon Metal GPU" {
+    style.fill: "#ffffff"
+    style.stroke: "#2775a6"
+    tooltip: "Local Homebrew binaries for media extraction and STT"
+  }
+  ai: "zdots ai-query (Optional)\nllama-server :11500 | apfel | gateway" {
+    style.fill: "#ffffff"
+    style.stroke: "#2775a6"
+    style.stroke-dash: 4
+    tooltip: "Only invoked when --summarize is requested; gateway fails closed without --public-content"
+  }
+}
+
+callers.operator -> system.cli
+callers.zdots -> system.whisper_ctl: "ZTRANSCRIBE_DELEGATED=1"
+callers.mp -> system.cli: "nice -n 15 ztranscribe"
+callers.mp -> system.doctor: "ztranscribe doctor --json"
+system.cli -> backends.metal
+system.whisper_ctl -> backends.metal
+system.cli -> backends.ai: "--summarize (optional)" {
+  style.stroke-dash: 4
+}

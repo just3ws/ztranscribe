@@ -1,0 +1,107 @@
+direction: right
+
+title: "ztranscribe Audio/Video Transcription & Diarization Pipeline" {
+  near: top-center
+  shape: text
+  style.font-size: 20
+  style.bold: true
+}
+
+ingress: "1. Ingress & Audio Prep" {
+  style.fill: "#f8fafc"
+  style.stroke: "#cbd5e1"
+  style.border-radius: 8
+  start_url: "YouTube / Remote URL\n[yt-dlp + optional cookies]" {
+    shape: oval
+    style.fill: "#dcfce7"
+    style.stroke: "#15803d"
+    style.font-color: "#14532d"
+    tooltip: "Downloads best audio and metadata; falls back to anonymous fetch if cookies fail"
+  }
+  start_local: "Local Media or 16 kHz WAV\n[--from-wav / local path]" {
+    shape: oval
+    style.fill: "#dcfce7"
+    style.stroke: "#15803d"
+    style.font-color: "#14532d"
+    tooltip: "Local video/audio file or pre-extracted 16 kHz mono WAV from media-pipeline"
+  }
+  prep: "Normalize to 16 kHz Mono WAV\n[ffmpeg-full / --prep-only]" {
+    shape: rectangle
+    style.fill: "#ffffff"
+    style.stroke: "#334155"
+    tooltip: "Standardizes sample rate and channel layout; --prep-only exits early for windowed chunking"
+  }
+  start_url -> prep: "Audio + .info.json"
+  start_local -> prep: "Media File"
+}
+
+inference: "2. Apple Metal Whisper STT" {
+  style.fill: "#e6f4f1"
+  style.stroke: "#0f766e"
+  style.border-radius: 8
+  whisper: "whisper-cli (Metal GPU)\nmax-accuracy | standard | light" {
+    shape: rectangle
+    style.fill: "#fffdf8"
+    style.stroke: "#0f766e"
+    style.bold: true
+    tooltip: "Runs whisper.cpp GGML models managed by whisper-ctl with --split-on-word VTT alignment"
+  }
+  outputs: "Canonical Transcript Artifacts\n.txt | .vtt | .srt | .json | .csv" {
+    shape: rectangle
+    style.fill: "#fffdf8"
+    style.stroke: "#0f766e"
+    tooltip: "Written under ~/Downloads/transcripts/{id}/ or --output-base"
+  }
+  whisper -> outputs: "Segments & Tokens"
+}
+
+enrichment: "3. Optional Diarization & AI Summary" {
+  style.fill: "#f7efe1"
+  style.stroke: "#b45309"
+  style.border-radius: 8
+  diarize_gate: "--diarize?" {
+    shape: diamond
+    style.fill: "#fef3c7"
+    style.stroke: "#d97706"
+    style.font-color: "#78350f"
+    tooltip: "Optional speaker attribution via pyannote.audio (requires HUGGINGFACE_TOKEN)"
+  }
+  diarize: "bin/diarize (uv + pyannote)\nschemas/diarization-sidecar.schema.json" {
+    shape: rectangle
+    style.fill: "#fffdf8"
+    style.stroke: "#b45309"
+    tooltip: "Aligns speaker turns against transcript segments and emits schema-validated sidecar JSON"
+  }
+  summary_gate: "--summarize?" {
+    shape: diamond
+    style.fill: "#fef3c7"
+    style.stroke: "#d97706"
+    style.font-color: "#78350f"
+    tooltip: "Routes to local (default), apfel, or gateway (fails closed without --public-content)"
+  }
+  summary: "lib/ai-summary.bash -> ai-query\n.summary.md" {
+    shape: rectangle
+    style.fill: "#fffdf8"
+    style.stroke: "#b45309"
+    tooltip: "Invokes zdots ai-query (or ZTRANSCRIBE_AI_QUERY) with optional zdots-ctx hydration"
+  }
+  done: "Artifacts Ready\n(Terminal / media-pipeline)" {
+    shape: oval
+    style.fill: "#e0f2fe"
+    style.stroke: "#0369a1"
+    style.font-color: "#0c4a6e"
+    tooltip: "Returns control to operator or media-pipeline enrichment job"
+  }
+  diarize_gate -> diarize: "yes"
+  diarize_gate -> summary_gate: "no"
+  diarize -> summary_gate: "Diarized Sidecar"
+  summary_gate -> summary: "yes"
+  summary_gate -> done: "no"
+  summary -> done: "Summary Written"
+}
+
+ingress.prep -> inference.whisper: "16 kHz WAV (full or window)"
+ingress.start_local -> inference.whisper: "--from-wav fast path" {
+  style.stroke-dash: 4
+}
+inference.outputs -> enrichment.diarize_gate

@@ -1,17 +1,20 @@
-.Dd July 13, 2026
+.Dd November 28, 2026
 .Dt YT-TRANSCRIBE 1
-.Os zdots
+.Os ztranscribe
 .Sh NAME
 .Nm yt-transcribe
-.Nd high-accuracy YouTube / audio transcription pipeline
+.Nd high-accuracy YouTube and local media transcription pipeline
 .Sh SYNOPSIS
 .Nm
-.Ar url
+.Ar url|file
 .Op Ar options
 .Nm
 .Fl -from-wav Ar wav
 .Fl -output-base Ar base
 .Op Ar options
+.Nm
+.Cm doctor
+.Op Fl -json
 .Sh DESCRIPTION
 .Nm
 (invoked as
@@ -87,12 +90,17 @@ Show usage.
 .El
 .Sh ENVIRONMENT
 .Bl -tag -width HUGGINGFACE_TOKEN
-.It Ev ZDOTDIR
+.It Ev ZTRANSCRIBE_ROOT
 Repository root; locates
-.Xr whisper-ctl 1 ,
-.Xr diarize 1 ,
+.Xr whisper-ctl 8
 and
-.Xr ai-query 1 .
+.Xr diarize 1 .
+.It Ev ZDOTDIR
+Optional zdots root; locates
+.Xr ai-query 1
+when
+.Ev ZTRANSCRIBE_AI_QUERY
+is unset.
 .It Ev ZTRANSCRIBE_AI_QUERY
 Executable path for the summary adapter.
 Defaults to
