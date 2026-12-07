@@ -64,6 +64,15 @@ ztranscribe_trace_emit_span() {
     { key: .[:$i], value: { stringValue: .[($i+1):] } }
   )' --args "$@")
 
+  local status_code=1
+  local arg
+  for arg in "$@"; do
+    if [[ "$arg" == exit_code=* && "$arg" != "exit_code=0" ]]; then
+      status_code=2
+      break
+    fi
+  done
+
   local payload
   payload=$(jq -nc \
     --arg svc "$svc_name" \
@@ -73,6 +82,7 @@ ztranscribe_trace_emit_span() {
     --arg psid "$psid" \
     --arg start "$start_ns" \
     --arg end "$end_ns" \
+    --argjson status_code "$status_code" \
     --argjson attrs "$attrs_json" \
     '{
       resourceSpans: [{
@@ -85,13 +95,14 @@ ztranscribe_trace_emit_span() {
             startTimeUnixNano: $start,
             endTimeUnixNano: $end,
             attributes: $attrs,
-            status: { code: 1 }
+            status: { code: $status_code }
           } + (if ($psid | length) > 0 then { parentSpanId: $psid } else {} end))]
         }]
       }]
     }')
 
-  curl -s -o /dev/null -X POST -H "Content-Type: application/json" \
+  curl -s -o /dev/null --connect-timeout 1 --max-time 2 \
+    -X POST -H "Content-Type: application/json" \
     -d "$payload" "${otlp_endpoint}/v1/traces" || true
 }
 

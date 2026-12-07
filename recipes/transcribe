@@ -25,6 +25,8 @@ unset _SCRIPT_DIR
 
 # shellcheck source=lib/ai-summary.bash
 source "${ZTRANSCRIBE_ROOT}/lib/ai-summary.bash"
+# shellcheck source=lib/trace.bash
+source "${ZTRANSCRIBE_ROOT}/lib/trace.bash"
 WHISPER_CTL="${ZTRANSCRIBE_ROOT}/bin/whisper-ctl"
 
 usage() {
@@ -72,7 +74,9 @@ ztranscribe_ai_prepare "recipe/transcribe" "$AI_BACKEND" "$PUBLIC_CONTENT" true 
 # 1. Transcribe
 printf '── Transcribing %s ...\n' "$AUDIO_FILE" >&2
 RAW_TXT="${AUDIO_FILE}.txt"
-"$WHISPER_CTL" transcribe "$AUDIO_FILE" > /dev/null
+ztranscribe_trace_run "ztranscribe.whisper_inference" \
+  "audio.file=$(basename "$AUDIO_FILE")" -- \
+  "$WHISPER_CTL" transcribe "$AUDIO_FILE" > /dev/null
 
 if [[ ! -f "$RAW_TXT" ]]; then
   printf 'recipe/transcribe: transcription failed.\n' >&2
@@ -81,7 +85,9 @@ fi
 
 # 2. Summarize
 printf '── Summarizing transcript ...\n' >&2
-SUMMARY=$(ztranscribe_ai_summarize "$RAW_TXT")
+SUMMARY=$(ztranscribe_trace_run "ztranscribe.summarize" \
+  "ai.backend=$AI_BACKEND" -- \
+  ztranscribe_ai_summarize "$RAW_TXT")
 
 # 3. Output
 if $SUMMARY_ONLY; then
