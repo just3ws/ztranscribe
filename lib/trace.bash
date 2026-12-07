@@ -128,15 +128,32 @@ ztranscribe_trace_run() {
     return $?
   fi
 
+  local tid="${ZDOTS_TRACE_ID:-}"
+  local psid="${ZDOTS_PARENT_SPAN_ID:-}"
+  if [[ "${TRACEPARENT:-}" =~ $_ZTRANSCRIBE_TRACEPARENT_RE ]]; then
+    [[ -z "$tid" ]]  && tid="${BASH_REMATCH[1]}"
+    [[ -z "$psid" ]] && psid="${BASH_REMATCH[2]}"
+  fi
+  local sid
+  sid=$(ztranscribe_trace_new_span_id)
+
   local start_ns end_ns rc=0
   start_ns=$(ztranscribe_trace_now_ns)
-  "$@" || rc=$?
+  if [[ -n "$tid" ]]; then
+    TRACEPARENT="00-${tid}-${sid}-01" \
+    ZDOTS_TRACE_ID="$tid" \
+    ZDOTS_PARENT_SPAN_ID="$psid" \
+    ZDOTS_SPAN_ID="$sid" \
+      "$@" || rc=$?
+  else
+    "$@" || rc=$?
+  fi
   end_ns=$(ztranscribe_trace_now_ns)
 
   if [[ "$rc" -ne 0 ]]; then
     attrs+=("exit_code=${rc}")
   fi
-  ZDOTS_SPAN_ID=$(ztranscribe_trace_new_span_id) \
+  ZDOTS_SPAN_ID="$sid" \
     ztranscribe_trace_emit_span "$span_name" "$start_ns" "$end_ns" \
       "${attrs[@]+"${attrs[@]}"}"
 
