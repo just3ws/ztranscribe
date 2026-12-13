@@ -55,3 +55,26 @@ uses zdots' supported `ai-query` adapter by default; set `ZTRANSCRIBE_AI_QUERY`
 to another compatible adapter. Gateway summaries fail closed unless
 `--public-content` confirms the input is already public. Keep private or
 unreleased material on the local or on-device backend.
+
+## Platform Ecosystem & Dependency Direction
+
+`ztranscribe` is the independent transcription and diarization layer in the `just3ws` local-first media system:
+
+```text
+zdots (local platform root: LLM, keychain, OTel)
+  └─> ztranscribe (independent Apple Silicon STT + diarization CLI)
+        ^
+        │ invoked via ztranscribe.v1 / ZTRANSCRIBE_BIN
+media-pipeline (Rails 8 intake, review cockpit, YouTube publisher)
+  ├─> just3ws.github.io (public portfolio, UGtastic archive, transcripts)
+  └─> phalanxduel.github.io / Phalanx Duel (game walkthroughs & playlists)
+```
+
+- **Zero upstream coupling:** `ztranscribe` has no dependency on Rails, YouTube playlists, or Jekyll. Callers (`zdots`, `media-pipeline`) depend on `ztranscribe`'s CLI and JSON schema contracts (`ztranscribe.doctor.v1`, `ztranscribe.v1`).
+- **Backlog & Coordination:** Tracked via `backlog/` (`MrLesk/Backlog.md`) alongside [just3ws/media-pipeline](https://github.com/just3ws/media-pipeline), [just3ws/just3ws.github.io](https://github.com/just3ws/just3ws.github.io), and [phalanxduel/phalanxduel](https://github.com/phalanxduel/phalanxduel).
+
+## Licensing, Sponsorship & Profiles
+
+- **License:** Software and code under **GNU AGPLv3** (`AGPL-3.0-or-later`); documentation, schemas, and diagrams under **CC BY-NC-SA 4.0**. See [LICENSE.md](LICENSE.md).
+- **Support & Sponsorship:** [just3ws.com/support](https://www.just3ws.com/support/) · [GitHub Sponsors](https://github.com/sponsors/just3ws) · [Patreon](https://www.patreon.com/c/just3ws) · [Buy Me a Coffee](https://buymeacoffee.com/just3ws)
+- **Profiles & Archive:** [Website](https://www.just3ws.com/) · [YouTube (@just3ws-mike)](https://www.youtube.com/@just3ws-mike) · [GitHub](https://github.com/just3ws) · [LinkedIn](https://www.linkedin.com/in/just3ws/)
