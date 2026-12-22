@@ -39,8 +39,10 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 import json
 import os
+from pathlib import Path
 import sys
 from typing import Any, Protocol
+import uuid
 
 MODEL = "pyannote/speaker-diarization-3.1"
 
@@ -207,6 +209,75 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
+def _emit_panoramic_checkpoint(
+    *,
+    checkpoint_id: str,
+    stage: str,
+    audio_path: str,
+    turns_count: int,
+    output_path: str,
+) -> None:
+    """Emit a panoramic.event.v1 checkpoint via panoramic_view or stdlib fallback."""
+    sink_path = (
+        os.environ.get("PANORAMIC_SINK") or os.environ.get("ZDOTS_APP_LOG") or ""
+    ).strip()
+    if not sink_path:
+        return
+
+    default_journey = f"ztranscribe-diarize-{Path(audio_path).stem or 'audio'}"
+    attrs = {
+        "audio_name": Path(audio_path).name,
+        "turns": turns_count,
+        "output_name": Path(output_path).name,
+    }
+
+    try:
+        from panoramic_view import build_event, from_env, sink_from_env
+    except ImportError:
+        cohort = (os.environ.get("PANORAMIC_COHORT") or "operational").strip()
+        event: dict[str, Any] = {
+            "schema_version": "panoramic.event.v1",
+            "observation_id": str(uuid.uuid4()),
+            "observed_at": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
+            "journey_id": (os.environ.get("PANORAMIC_JOURNEY_ID") or "").strip() or default_journey,
+            "run_id": (os.environ.get("PANORAMIC_RUN_ID") or "").strip() or str(uuid.uuid4()),
+            "workflow_id": (os.environ.get("PANORAMIC_WORKFLOW_ID") or "").strip() or "ztranscribe.diarize",
+            "flow_id": (os.environ.get("PANORAMIC_FLOW_ID") or "").strip() or "ztranscribe.diarize.v1",
+            "cohort": cohort if cohort in ("operational", "control") else "operational",
+            "checkpoint_id": checkpoint_id,
+            "stage": stage,
+            "component": "diarize",
+            "attempt": 1,
+            "outcome": "ok",
+            "service": {"name": "ztranscribe", "namespace": "platform"},
+            "attrs": attrs,
+        }
+        corr = (os.environ.get("PANORAMIC_CORRELATION_ID") or "").strip()
+        if corr:
+            event["correlation_id"] = corr
+        dest = Path(sink_path)
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        with dest.open("a", encoding="utf-8") as fh:
+            fh.write(json.dumps(event, separators=(",", ":")) + "\n")
+        return
+
+    carrier = from_env()
+    payload = carrier.apply_to_event({
+        "journey_id": carrier.journey_id or default_journey,
+        "run_id": carrier.run_id or str(uuid.uuid4()),
+        "workflow_id": carrier.workflow_id or "ztranscribe.diarize",
+        "flow_id": carrier.flow_id or "ztranscribe.diarize.v1",
+        "cohort": carrier.cohort or "operational",
+        "checkpoint_id": checkpoint_id,
+        "stage": stage,
+        "component": "diarize",
+        "outcome": "ok",
+        "service": {"name": "ztranscribe", "namespace": "platform"},
+        "attrs": attrs,
+    })
+    sink_from_env().emit(build_event(**payload))
+
+
 def main() -> None:
     args = build_parser().parse_args()
 
@@ -235,6 +306,13 @@ def main() -> None:
             f"Saved diarization sidecar to {args.sidecar} ({len(result.turns)} turns)",
             file=sys.stderr,
         )
+        _emit_panoramic_checkpoint(
+            checkpoint_id="diarize.sidecar",
+            stage="diarize",
+            audio_path=args.audio,
+            turns_count=len(result.turns),
+            output_path=args.sidecar,
+        )
 
     if args.whisper_json:
         with open(args.whisper_json) as f:
@@ -244,6 +322,13 @@ def main() -> None:
         with open(output_path, "w") as f:
             json.dump(data, f, indent=2)
         print(f"Saved speaker-labeled JSON to {output_path}", file=sys.stderr)
+        _emit_panoramic_checkpoint(
+            checkpoint_id="diarize.merge",
+            stage="merge",
+            audio_path=args.audio,
+            turns_count=len(result.turns),
+            output_path=output_path,
+        )
 
 
 if __name__ == "__main__":

@@ -189,3 +189,28 @@ jsonschema.Draft202012Validator(schema).validate(data)
 
   rm -rf "$empty_dir"
 }
+
+@test "diarize mock mode emits panoramic.event.v1 checkpoints when PANORAMIC_SINK is set" {
+  command -v uv >/dev/null 2>&1 || skip "uv not installed"
+  local tmpdir
+  tmpdir="$(mktemp -d)"
+  cat > "${tmpdir}/sample.json" <<'EOF'
+{"transcription": [{"offsets": {"from": 0, "to": 5000}, "text": "hello"}]}
+EOF
+  local sink="${tmpdir}/panoramic.jsonl"
+  run env \
+    HUGGINGFACE_TOKEN=mock \
+    PANORAMIC_SINK="$sink" \
+    PANORAMIC_JOURNEY_ID="j-zt-001" \
+    PANORAMIC_RUN_ID="r-zt-001" \
+    "$ZTRANSCRIBE_ROOT/bin/diarize" \
+    "${tmpdir}/dummy.wav" "${tmpdir}/sample.json" \
+    --sidecar "${tmpdir}/diarization.json" \
+    --output "${tmpdir}/sample.speaker.json"
+  [ "$status" -eq 0 ]
+  [ -s "$sink" ]
+
+  run jq -r -s '[.[] | [.schema_version, .journey_id, .run_id, .workflow_id, .checkpoint_id, .service.name] | join("|")] | join(",")' "$sink"
+  [ "$status" -eq 0 ]
+  [ "$output" = "panoramic.event.v1|j-zt-001|r-zt-001|ztranscribe.diarize|diarize.sidecar|ztranscribe,panoramic.event.v1|j-zt-001|r-zt-001|ztranscribe.diarize|diarize.merge|ztranscribe" ]
+}
