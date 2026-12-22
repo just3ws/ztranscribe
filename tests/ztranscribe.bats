@@ -87,6 +87,34 @@ setup() {
   [ "$status" -eq 7 ]
 }
 
+@test "ztranscribe_trace_emit_span attaches panoramic.* attributes onto OTLP span payload" {
+  local tmpdir
+  tmpdir="$(mktemp -d)"
+  run bash -c '
+    set -euo pipefail
+    source "$1/lib/trace.bash"
+    curl() {
+      while [[ $# -gt 0 ]]; do
+        if [[ "$1" == "-d" ]]; then
+          printf "%s\n" "$2" > "$2_unused" 2>/dev/null || true
+          cat <<< "$2" > "'"$tmpdir"'/otlp.json"
+          return 0
+        fi
+        shift
+      done
+    }
+    export ZDOTS_TRACE_ID="4bf92f3577b34da6a3ce929d0e0e4736"
+    export PANORAMIC_JOURNEY_ID="j-zt-1"
+    export PANORAMIC_RUN_ID="r-zt-1"
+    export PANORAMIC_COHORT="operational"
+    ztranscribe_trace_emit_span "ztranscribe.test" 1000 2000 "exit_code=0"
+  ' _ "$ZTRANSCRIBE_ROOT"
+  [ "$status" -eq 0 ]
+  run jq -r '.resourceSpans[0].scopeSpans[0].spans[0].attributes | map({(.key): .value.stringValue}) | add | ."panoramic.journey.id" + ":" + ."panoramic.cohort"' "$tmpdir/otlp.json"
+  [ "$output" = "j-zt-1:operational" ]
+  rm -rf "$tmpdir"
+}
+
 @test "ztranscribe_require_positive_int rejects zero and non-numeric values" {
   run bash -c '
     source "$1/lib/runtime.bash"

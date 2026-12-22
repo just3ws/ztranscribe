@@ -58,11 +58,19 @@ ztranscribe_trace_emit_span() {
   fi
   local svc_name="${ZDOTS_SERVICE_NAME:-ztranscribe}"
 
+  local -a merged_attrs=("$@")
+  [[ -n "${PANORAMIC_JOURNEY_ID:-}" ]] && merged_attrs+=("panoramic.journey.id=${PANORAMIC_JOURNEY_ID}")
+  [[ -n "${PANORAMIC_RUN_ID:-}" ]] && merged_attrs+=("panoramic.run.id=${PANORAMIC_RUN_ID}")
+  [[ -n "${PANORAMIC_CORRELATION_ID:-}" ]] && merged_attrs+=("panoramic.correlation.id=${PANORAMIC_CORRELATION_ID}")
+  [[ -n "${PANORAMIC_WORKFLOW_ID:-}" ]] && merged_attrs+=("panoramic.workflow.id=${PANORAMIC_WORKFLOW_ID}")
+  [[ -n "${PANORAMIC_FLOW_ID:-}" ]] && merged_attrs+=("panoramic.flow.id=${PANORAMIC_FLOW_ID}")
+  [[ -n "${PANORAMIC_COHORT:-}" ]] && merged_attrs+=("panoramic.cohort=${PANORAMIC_COHORT}")
+
   local attrs_json
   attrs_json=$(jq -cn '$ARGS.positional | map(
     index("=") as $i |
     { key: .[:$i], value: { stringValue: .[($i+1):] } }
-  )' --args "$@")
+  )' --args "${merged_attrs[@]}")
 
   local status_code=1
   local arg
